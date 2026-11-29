@@ -142,7 +142,7 @@ h1, h2, h3, p, li, figcaption { text-wrap: balance; }
 /* hall bays: side columns sit on the section, each arch on its photo, each coffer row on its heading */
 #invisible-friction::before, #index::before, #lead-human::before, #hidden-multiplier::before, .reel__stage::before, #quote::before, #speaker::before, .close__band::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: center top / calc(1440 * var(--px)) auto no-repeat; }
-#invisible-friction::before { background-image: url(art/bld-friction.webp); }
+#invisible-friction::before { background: url(art/bld-friction-col-l.webp) left top / calc(200 * var(--px)) 100% no-repeat, url(art/bld-friction-col-r.webp) right top / calc(200 * var(--px)) 100% no-repeat; }
 #index::before { background-image: url(art/bld-index.webp); }
 #speaker::before { background-image: url(art/bld-meet.webp); }
 .reel__stage::before { background-image: url(art/bld-reel.webp); background-size: 100% 100%; }
@@ -155,11 +155,12 @@ h1, h2, h3, p, li, figcaption { text-wrap: balance; }
   width: calc(var(--aw) * 1.2972); height: calc(var(--aw) * 1.5041); background: center / 100% 100% no-repeat; }
 #lead-human .ch__pic::before { background-image: url(art/bld-lead-arch.webp); }
 #hidden-multiplier .ch__pic::before { background-image: url(art/bld-multiplier-arch.webp); }
-#invisible-friction .ch__pic::before { left: calc(var(--aw) * -.1056); width: calc(var(--aw) * 1.2722); background-image: url(art/bld-friction-arch.webp); }
+#invisible-friction .ch__pic::before { background-image: url(art/bld-friction-arch.webp); }
 .ch__out { position: relative; }
 .ch__out::before { position: absolute; z-index: -1; pointer-events: none; left: -2.63%; width: 109.2%; bottom: 100%; aspect-ratio: 830 / 90; background: center / 100% 100% no-repeat; }
 #lead-human .ch__out::before { content: ""; background-image: url(art/bld-lead-coffers.webp); }
 #hidden-multiplier .ch__out::before { content: ""; background-image: url(art/bld-multiplier-coffers.webp); }
+#invisible-friction .ch__out::before { content: ""; background-image: url(art/bld-friction-coffers.webp); }
 @media (max-height: 760px) and (min-width: 768px) { .ch__pic { --aw: calc(300 * var(--px) - 28px); } }
 @media (max-width: 767px) {
   #invisible-friction::before, #index::before, #lead-human::before, #hidden-multiplier::before, .reel__stage::before, #speaker::before, .close__band::before { background: center top / 390px auto no-repeat; }
