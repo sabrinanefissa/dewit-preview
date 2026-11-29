@@ -157,10 +157,9 @@ h1, h2, h3, p, li, figcaption { text-wrap: balance; }
 #hidden-multiplier .ch__pic::before { background-image: url(art/bld-multiplier-arch.webp); }
 #invisible-friction .ch__pic::before { left: calc(var(--aw) * -.1056); width: calc(var(--aw) * 1.2722); background-image: url(art/bld-friction-arch.webp); }
 .ch__out { position: relative; }
-.ch__out::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: -2.63%; width: 109.2%; bottom: calc(100% + 8px); aspect-ratio: 830 / 70; background: center / 100% 100% no-repeat; }
-#lead-human .ch__out::before { background-image: url(art/bld-lead-coffers.webp); }
-#hidden-multiplier .ch__out::before { background-image: url(art/bld-multiplier-coffers.webp); }
-#invisible-friction .ch__out::before { left: -1.32%; width: 102.6%; aspect-ratio: 780 / 70; background-image: url(art/bld-friction-ledge.webp); }
+.ch__out::before { position: absolute; z-index: -1; pointer-events: none; left: -2.63%; width: 109.2%; bottom: 100%; aspect-ratio: 830 / 90; background: center / 100% 100% no-repeat; }
+#lead-human .ch__out::before { content: ""; background-image: url(art/bld-lead-coffers.webp); }
+#hidden-multiplier .ch__out::before { content: ""; background-image: url(art/bld-multiplier-coffers.webp); }
 @media (max-height: 760px) and (min-width: 768px) { .ch__pic { --aw: calc(300 * var(--px) - 28px); } }
 @media (max-width: 767px) {
   #invisible-friction::before, #index::before, #lead-human::before, #hidden-multiplier::before, .reel__stage::before, #speaker::before, .close__band::before { background: center top / 390px auto no-repeat; }
