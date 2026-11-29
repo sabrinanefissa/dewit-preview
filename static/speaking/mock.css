@@ -573,3 +573,12 @@ p, li { text-wrap: pretty; }
 .rm .close__inner { transform: none !important; }
 .rm .disc__p, .rm .disc__b .ic-chev, .rm .sheet, .rm .scrimback, .rm .hdr { transition: none; }
 .rm .pp.is-on { animation: none; }
+
+/* phone: every tap area is at least 44px */
+@media (max-width: 767px) {
+  .brand { display: inline-flex; align-items: center; min-height: 44px; }
+  .ctl { min-width: 44px; justify-content: center; }
+  .tlink:not(.tlink--arrow) { padding-block: 12px; }
+  .foot__grid a { padding: 10px 0; }
+  .sheet__foot a { padding: 13px 0; }
+}
