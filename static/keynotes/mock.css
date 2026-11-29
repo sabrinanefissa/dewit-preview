@@ -139,6 +139,17 @@ h1, h2, h3, p, li, figcaption { text-wrap: balance; }
 .pr--close { --img: url(art/plum-3.webp); left: 0; bottom: 0; --w: 42%; }
 .close__band > .pr { top: 0; height: 100%; -webkit-mask-image: none; mask-image: none; transform: none; }
 #statement > .pr, #collage .pr { display: none; }
+/* the entrance arch and side columns run behind the statement and on down the collage stage */
+#statement::before, .cl__stage::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: center / 100% 100% no-repeat; }
+#statement::before { z-index: -1; background-image: url(art/bld-open-top.webp); }
+.cl__stage::before { background-image: url(art/bld-open-stage.webp); }
+@media (max-width: 767px) {
+  #statement::before, #collage::before { background-size: 114% 100%; }
+  #statement::before { background-image: url(art/bld-open-top-phone.webp); }
+  .cl__stage::before { content: none; }
+  #collage::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(art/bld-open-stage-phone.webp) center / 114% 100% no-repeat; }
+}
+.rm .cl__stage::before { content: none; }
 /* the outcomes start below the drawn coffer row (57% of the art width down) */
 .ch--b .ch__open { min-height: calc(60vw - 1.4 * var(--u)); }
 .ch--b .ch__out { margin-top: 0; }
@@ -182,10 +193,10 @@ h1, h2, h3, p, li, figcaption { text-wrap: balance; }
 .js .cu.in .curtain, .js .cu.in .curtain__in, .js .cu.in .arch__img { transform: none; }
 
 /* S2 opening statement */
-.open { z-index: 2; padding: 18vh var(--side) calc(1.5 * var(--u)); overflow: clip; }
+.open { z-index: 2; padding: 12vh var(--side) 24px; overflow: clip; }
 .stmt { max-width: 760px; margin: 0 auto; text-align: center; will-change: transform; }
 .stmt__h { max-width: 16ch; margin: 0 auto; font: 300 clamp(56px, 5vw, 76px)/1.04 var(--f-d); letter-spacing: -.025em; }
-.stmt__lead { max-width: 34ch; margin: 56px auto 0; font: 400 24px/1.35 var(--f-d); letter-spacing: -.005em; --d0: 200ms; }
+.stmt__lead { max-width: 34ch; margin: 36px auto 0; font: 400 24px/1.35 var(--f-d); letter-spacing: -.005em; --d0: 200ms; }
 
 /* S3 collage: sides spread, the centre photo grows to full screen */
 .cl { position: relative; z-index: 2; height: 300vh; background: linear-gradient(180deg, #EDE4D7 0%, #EAE1D3 100%); }
