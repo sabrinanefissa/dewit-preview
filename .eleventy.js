@@ -9,7 +9,7 @@ module.exports = function (eleventyConfig) {
   // tokens.css is generated (theme.json -> css/tokens.css.njk); only
   // the hand-written css/*.css files are passed through untouched. src/admin (Sveltia CMS) is
   // static and copied through as-is too.
-  eleventyConfig.addPassthroughCopy({ assets: 'assets', 'css/*.css': 'css', js: 'js', 'src/admin': 'admin' });
+  eleventyConfig.addPassthroughCopy({ assets: 'assets', 'css/*.css': 'css', js: 'js', 'src/admin': 'admin', 'static/keynotes': 'keynotes' });
 
   // 1 -> "01"
   eleventyConfig.addFilter('pad2', n => String(n).padStart(2, '0'));
