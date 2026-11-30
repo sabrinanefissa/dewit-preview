@@ -124,6 +124,12 @@ h1, h2, h3, p, li, figcaption { text-wrap: balance; }
 .ground { position: relative; isolation: isolate; color: var(--ink); background: linear-gradient(180deg, #F3ECE2 0%, #EDE4D7 100%); }
 .plum { position: relative; isolation: isolate; color: var(--ivory); background: var(--plum-ground); }
 .plum--up { background: linear-gradient(0deg, #120A1C 0%, #1A1026 45%, #251630 100%); }
+.pr { position: absolute; z-index: -1; left: 0; right: 0; top: -7.5%; height: 115%; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 15%, #000 85%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 15%, #000 85%, transparent 100%);
+  transform: translate3d(0, var(--rd, 0px), 0); will-change: transform; }
+.pr__a { position: absolute; width: var(--w); aspect-ratio: 3 / 2; background: var(--img) center / 100% 100% no-repeat; }
+.pr--close { --img: url(art/plum-3.webp); left: 0; bottom: 0; --w: 42%; }
+.close__band > .pr { top: 0; height: 100%; -webkit-mask-image: none; mask-image: none; transform: none; }
 /* the outcomes start below the drawn coffer row (57% of the art width down) */
 .ch--b .ch__open { min-height: calc(60vw - 1.4 * var(--u)); }
 .ch--b .ch__out { margin-top: 0; }
@@ -465,6 +471,8 @@ h1, h2, h3, p, li, figcaption { text-wrap: balance; }
   .ch__oh { font-size: 26px; margin-bottom: 16px; }
   .outs li { grid-template-columns: 44px minmax(0, 1fr); padding: 18px 0; }
   .outs__l { font-size: 20px; line-height: 1.4; }
+  .pr { top: 0; height: 100%; transform: none; }
+  .pr--close { --w: 100%; }
   #invisible-friction::before { content: none; }
   .ch--b .ch__open { min-height: 0; }
   .ch--b .ch__out { margin-top: 56px; }
@@ -563,7 +571,7 @@ h1, h2, h3, p, li, figcaption { text-wrap: balance; }
 .rm .num path { stroke-dashoffset: 0 !important; transition: none !important; }
 .rm .blur { filter: none !important; opacity: 1 !important; }
 .rm .cue__ring { stroke-dashoffset: 0; transition: none; }
-.rm .vch__media .vid, .rm .close__media, .rm .ch, .rm .hero, .rm .stmt, .rm .cl { transform: none !important; }
+.rm .pr, .rm .vch__media .vid, .rm .close__media, .rm .ch, .rm .hero, .rm .stmt, .rm .cl { transform: none !important; }
 .rm .hdr, .rm .cbar, .rm .cbar__mark, .rm .sheet, .rm .scrimback, .rm .ul::after, .rm .outline__in, .rm .outline::backdrop { transition: none !important; }
 .rm .door__w { --dw: 100% !important; }
 .rm .close__panel { clip-path: none; }
