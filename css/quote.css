@@ -24,7 +24,7 @@
 .quote__role { font-size: var(--step-0); line-height: 1.4; color: var(--tx-soft); text-wrap: balance; }
 .quote__org { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .7rem; margin-top: .35rem;
   font-size: var(--step-0); line-height: 1.35; color: var(--tx-soft); }
-.quote__logo { height: 24px; width: auto; flex: none; }
+.quote__logo { box-sizing: content-box; height: 24px; width: auto; flex: none; padding: 5px 8px; border-radius: 2px; background: #FBF8F2; }
 
 /* --- with a portrait ------------------------------------------------- */
 .quote--pic .quote__q p { font-size: clamp(1.7rem, 1rem + 2.2vw, 3.1rem); line-height: 1.14; text-indent: -0.42em; }

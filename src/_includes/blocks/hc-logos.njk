@@ -1,10 +1,10 @@
-  {# Healthcare clients: a row of knocked-out logos; js/healthcare.js lands them in turn, once. #}
-  <section class="hc-logos"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('plum') }}">
+  {# Healthcare clients: the logos in their own colours, one tile each on a light band. #}
+  <section class="hc-logos"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('cream') }}">
     <div class="hc-logos__inner">
-      <h2 class="hc-logos__h" id="{{ block.id }}-h">{{ block.heading | inline('hc-em') }}</h2>
-      <ul class="hc-logos__row">
+      <h2 class="hc-logos__h" id="{{ block.id }}-h" data-rv>{{ block.heading | inline('hc-em') }}</h2>
+      <ul class="hc-tiles" data-rv style="--i:1">
       {%- for l in block.logos %}
-        <li><img src="{{ l.src | root(r) }}" alt="{{ l.alt | inline() }}" class="logo-mark{% if l.treatment == 'plate' %} logo-mark--plate{% endif %}" loading="lazy" decoding="async"{% if l.scale %} style="--s:{{ l.scale }}"{% endif %}></li>
+        <li class="hc-tile{% if l.dark %} hc-tile--dark{% endif %}"><img src="{{ l.src | root(r) }}" alt="{{ l.alt | inline() }}" loading="lazy" decoding="async"{% if l.scale %} style="--s:{{ l.scale }}"{% endif %}></li>
       {%- endfor %}
       </ul>
     </div>

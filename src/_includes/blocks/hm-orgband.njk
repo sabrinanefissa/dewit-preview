@@ -6,7 +6,7 @@
      reduced motion: each lane is a plain row of tiles. #}
   {%- macro tile(logo, live, r) -%}
     {%- set data %} data-n="{{ (logo.name or logo.alt) | plain }}"{% if logo.quote %} data-q="{{ logo.quote | plain }}"{% endif %}{% if logo.by %} data-by="{{ logo.by | plain }}"{% endif %}{% endset -%}
-    {%- set size %}{% if logo.scale %} style="--s:{{ logo.scale | plain }}"{% endif %}{% endset -%}
+    {%- set size %}{% if logo.w %} class="is-sized" style="--w:{{ logo.w }};--h:{{ logo.h }}"{% elif logo.scale %} style="--s:{{ logo.scale | plain }}"{% endif %}{% endset -%}
     {%- if live -%}
     <button type="button" class="hm-tile"{{ data | safe }}><img src="{{ logo.src | root(r) }}" alt="{{ logo.alt | inline() }}"{{ size | safe }} decoding="async"></button>
     {%- else -%}

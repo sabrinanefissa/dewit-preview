@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', function () { setTimeout(function 
   <div class="drawer__foot"><a href="tel:{{ site.contact.tel }}">{{ site.contact.phone }}</a><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></div>
 </div>
 
-<main id="main"{% if theme.gradientSplit[slug] %} data-split="{{ theme.gradientSplit[slug] }}"{% endif %}{% if page.mainTabindex %} tabindex="{{ page.mainTabindex }}"{% endif %}>
+<main id="main"{% if theme.gradientSplit[slug] %} data-split="{{ theme.gradientSplit[slug] }}"{% endif %}{% if theme.ivory[slug] %} data-ivory="{{ theme.ivory[slug] }}"{% endif %}{% if page.mainTabindex %} tabindex="{{ page.mainTabindex }}"{% endif %}>
 {%- if page.ground %}
   {# The ground. One room under the whole page (a theatre from the back
        row) and a colour veil over it whose tone the scroll spine warms and
@@ -212,7 +212,6 @@ document.addEventListener('DOMContentLoaded', function () { setTimeout(function 
   <button class="lb__close" aria-label="{{ site.lightbox.closeLabel }}">{{ site.lightbox.close }}</button>
   <div class="lb__frame">
     <div class="lb__placeholder">
-      <p class="eyebrow">{{ site.lightbox.eyebrow }}</p>
       <p>{{ site.lightbox.text | inline() }}</p>
       <p style="{{ site.lightbox.ctaStyle }}"><a class="btn btn--inv" href="{{ site.lightbox.cta.href | root(r) }}">{{ site.lightbox.cta.label | inline() }}</a></p>
     </div>

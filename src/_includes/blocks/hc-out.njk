@@ -1,24 +1,22 @@
-  {# Healthcare: what the room walks out with. On a veil, the heading and
-       then the five outcomes as one row of small rooms (word.art), each
-       outcome under its own room, the row stepping up and down. With
-       js/healthcare.js (and motion allowed) the rooms start dim and light
-       one after another, left to right, as the row scrolls up the screen,
-       each word coming up with its room, once; a room lifts on hover.
-       Without a picture a word stands on its own. #}
-  <section class="hc-out"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('cream') }}">
-    <div class="hc-out__inner veil veil--light">
-      <h2 class="hc-out__h" id="{{ block.id }}-h">{{ block.heading | inline('hc-em') }}</h2>
-      <ul class="hc-out__hub" data-hc-out>
-      {%- for w in block.words %}
-        <li class="hc-out__room" style="--k:{{ loop.index0 }}">
-          {%- if w.art %}{% set oa = w.art | aspect %}
-          <div class="hc-out__pic" aria-hidden="true">
-            <img src="{{ w.art | root(r) }}"{% set ss = w.art | srcset(r) %}{% if ss %} srcset="{{ ss }}"{% endif %} sizes="(max-width: 760px) 44vw, 19vw" alt="" loading="lazy" decoding="async"{% if oa %} style="aspect-ratio:{{ oa }}"{% endif %}>
-          </div>
-          {%- endif %}
-          <p class="hc-out__word">{{ w.text | inline() }}</p>
-        </li>
-      {%- endfor %}
-      </ul>
+  {# Healthcare: what the room walks out with. A framed photo on one
+       side; the heading and the five outcomes as large lines between
+       hairlines on the other. #}
+  <section class="hc-out"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('plum') }}">
+    <div class="hc-out__grid">
+      {%- if block.image and block.image.src %}
+      <figure class="hc-mount hc-out__photo" data-rv>
+        <img src="{{ block.image.src | root(r) }}"
+             {%- set ss1 = block.image.src | srcset(r) %}{% if ss1 %} srcset="{{ ss1 }}"{% endif %}
+             sizes="(max-width: 767px) 100vw, 46vw" alt="{{ block.image.alt | inline() }}" loading="lazy" decoding="async">
+      </figure>
+      {%- endif %}
+      <div class="hc-out__col">
+        <h2 class="hc-h2" id="{{ block.id }}-h" data-rv>{{ block.heading | inline('hc-em') }}</h2>
+        <ul class="hc-words">
+        {%- for w in block.words %}
+          <li class="hc-word" data-rv style="--i:{{ loop.index0 }}">{{ w.text | inline() }}</li>
+        {%- endfor %}
+        </ul>
+      </div>
     </div>
   </section>

@@ -81,6 +81,8 @@ var UI = (function () {
     var LOCK = ".hero, .spk-hero";
     var STOPS = [0, 0.35, 0.65, 1];
     var INK = [36, 26, 42], CREAM = [244, 237, 225], AA = 4.8;
+    /* sections on the ivory ground always take ink */
+    var IVORY = main.getAttribute("data-ivory"), IVORY_C = [240, 232, 220];
     var bands = [], mainEnd = Infinity, mainTop = 0, gradTop = 0, gradH = 1;
     var stops = null, inkTo = 0.36, creamFrom = 0.54;
     function hex(v) {
@@ -132,7 +134,9 @@ var UI = (function () {
       var rows = kids.map(function (el) {
         var top = docTop(el) - mTop, h = el.offsetHeight, sc, band = null, f = 0, c = null;
         var t = (top - gTop) / gH, b = (top - gTop + h) / gH;
-        if (el.matches(LOCK)) sc = "dark";
+        var iv = !!IVORY && el.matches(IVORY);
+        if (iv) sc = "light";
+        else if (el.matches(LOCK)) sc = "dark";
         else if (b <= inkTo) sc = "light";
         else if (t >= creamFrom) sc = "dark";
         else {
@@ -143,7 +147,7 @@ var UI = (function () {
           if (Math.max(0, creamFrom - tIn) <= Math.max(0, bIn - inkTo)) { sc = "dark"; band = "dark"; f = pt; c = colorAt(creamFrom); }
           else { sc = "light"; band = "light"; f = pb; c = colorAt(inkTo); }
         }
-        return { el: el, top: top, h: h, sc: sc, band: band, f: f, c: c };
+        return { el: el, top: top, h: h, sc: sc, band: band, f: f, c: c, iv: iv };
       });
       rows.forEach(function (r, i) {
         var el = r.el;
@@ -154,7 +158,7 @@ var UI = (function () {
         if (r.band) { if (el.getAttribute("data-band") !== r.band) el.setAttribute("data-band", r.band); }
         else if (el.hasAttribute("data-band")) el.removeAttribute("data-band");
         el.style.setProperty("--sec-y", (r.top - gTop) + "px");
-        bands.push({ top: r.top + mTop, bottom: r.top + mTop + r.h, scheme: r.sc, band: r.band, c: r.c });
+        bands.push({ top: r.top + mTop, bottom: r.top + mTop + r.h, scheme: r.sc, band: r.band, c: r.c, iv: r.iv });
       });
       /* the clamps, painted by <main> over the gradient as two layers (one
          darkens, one lightens) in the gradient's own coordinates */
@@ -184,6 +188,7 @@ var UI = (function () {
       for (var i = bands.length - 1; i >= 0; i--) {
         var bd = bands[i];
         if (y >= bd.top && y < bd.bottom) {
+          if (bd.iv) return IVORY_C;
           if (bd.band === "dark" && lum(bd.c) < lum(g)) g = bd.c;
           if (bd.band === "light" && lum(bd.c) > lum(g)) g = bd.c;
           break;

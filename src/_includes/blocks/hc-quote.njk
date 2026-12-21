@@ -1,0 +1,29 @@
+  {# Healthcare: one testimonial. The words on the dark side of a photo
+       that runs to the right edge; the name on a hairline under them. #}
+  {%- if block.quote %}
+  {%- set lines = block | quoteLines %}
+  <section class="hc-quote"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} data-tone="{{ block | tone('plum') }}">
+    {%- if block.bg and block.bg.src %}
+    <picture class="hc-quote__media" aria-hidden="true">
+      {%- if block.bg.mobileSrc %}
+      <source media="(max-width: 767px)" srcset="{{ block.bg.mobileSrc | srcset(r) }}" sizes="100vw">
+      {%- endif %}
+      <img src="{{ block.bg.src | root(r) }}" {%- set bs = block.bg.src | srcset(r) %}{% if bs %} srcset="{{ bs }}" sizes="72vw"{% endif %} alt="" loading="lazy" decoding="async">
+    </picture>
+    {%- endif %}
+    <figure class="hc-quote__fig">
+      <blockquote class="hc-quote__q"><p>
+        {%- if lines.length -%}
+        {%- for l in lines %}<span class="hc-quote__l" data-rv style="--i:{{ loop.index0 }}">{% if loop.first %}“{% endif %}{{ l | inline() }}{% if loop.last %}”{% endif %}</span>{% if not loop.last %} {% endif %}{% endfor %}
+        {%- else %}“{{ block.quote | inline() }}”{% endif -%}
+      </p></blockquote>
+      {%- if block.name %}
+      <figcaption class="hc-quote__by" data-rv style="--i:3">
+        <span class="hc-quote__name">{{ block.name | inline() }}</span>
+        {%- if block.role %}<span class="hc-quote__role">{{ block.role | inline() }}</span>{% endif %}
+        {%- if block.organization %}<span class="hc-quote__org">{{ block.organization | inline() }}</span>{% endif %}
+      </figcaption>
+      {%- endif %}
+    </figure>
+  </section>
+  {%- endif %}

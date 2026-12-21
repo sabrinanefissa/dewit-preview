@@ -97,8 +97,8 @@ em, .italic { font-style: italic; }
 }
 .play__ring svg { width:1.15rem; height:1.15rem; margin-left:3px; fill:currentColor; }
 .play__label { font-family:var(--f-text); font-weight:600; font-size:var(--step-0); letter-spacing:.01em; }
-.play__label small { display:block; font-weight:400; letter-spacing:.22em; text-transform:uppercase;
-  font-size:.72rem; color:var(--tx-inv-faint); margin-top:3px; }
+.play__label small { display:block; font-weight:400;
+  font-size:.8rem; color:var(--tx-inv-faint); margin-top:3px; }
 
 /* =====================================================================
    Loader intro
@@ -119,7 +119,8 @@ em, .italic { font-style: italic; }
 html.no-js .loader, .loader[hidden] { display:none; }
 /* the hero entrance hides its words until the script runs it; if the
    script failed part-way (the failsafe in the layout sets no-js), show them */
-html.no-js .hero.is-enter .hero__w, html.no-js .hero.is-enter .hero__meta > span { opacity:1; transform:none; filter:none; }
+html.no-js .hero.is-enter .hero__w, html.no-js .hero.is-enter .hero__meta > span,
+html.no-js .hero.is-enter .hero__sub, html.no-js .hero.is-enter .hero__book { opacity:1; transform:none; filter:none; }
 @media (prefers-reduced-motion: reduce) {
   .loader__name span { animation:none; transform:none; }
 }
@@ -192,6 +193,11 @@ html.no-js .nav { background: var(--nav-ground); box-shadow: 0 1px 0 var(--line)
   max-width: 34ch; }
 .hero__meta b { color: var(--tx-inv-soft); font-weight:600; }
 .hero__actions { max-width: min(100%, calc(66% - 2rem)); }
+/* The line under the headline says what he speaks about and for whom. */
+.hero__sub { margin-top: clamp(1.2rem,2.6vh,1.9rem); max-width: 46ch; font-family: var(--f-text);
+  font-size: clamp(1.1rem, .95rem + .55vw, 1.5rem); line-height:1.4; color: var(--tx-inv); text-wrap: balance; }
+/* On phones the tab bar carries the booking action. */
+@media (max-width: 767px) { .hero .hero__book { display:none; } }
 
 /* The entrance and the push-in (js module 10.A). The words are split at
    build time; the script arms .is-enter, then .is-go (the words), .is-ring
@@ -210,12 +216,16 @@ html.no-js .nav { background: var(--nav-ground); box-shadow: 0 1px 0 var(--line)
 .hero.is-enter .play__circle circle { stroke-dashoffset: 1; }
 .hero.is-enter .play__ring svg:not(.play__circle),
 .hero.is-enter .play__label,
-.hero.is-enter .hero__meta > span { opacity:0; }
+.hero.is-enter .hero__meta > span,
+.hero.is-enter .hero__sub,
+.hero.is-enter .hero__book { opacity:0; }
 .hero.is-enter .hero__meta > span { transform: translateY(10px); }
 .hero.is-enter.is-ring .play__circle circle { stroke-dashoffset: 0;
   transition: stroke-dashoffset 700ms var(--ease-out); }
 .hero.is-enter.is-ring .play__ring svg:not(.play__circle) { opacity:1; transition: opacity 700ms var(--ease-out); }
 .hero.is-enter.is-label .play__label { opacity:1; transition: opacity 380ms var(--ease-out); }
+.hero.is-enter.is-ring .hero__sub,
+.hero.is-enter.is-ring .hero__book { opacity:1; transition: opacity 520ms var(--ease-out); }
 .hero.is-enter.is-meta .hero__meta > span { opacity:1; transform:none;
   transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out); }
 .hero.is-enter.is-meta .hero__meta > span + span { transition-delay: 110ms; }
@@ -553,7 +563,7 @@ html.no-js .nav { background: var(--nav-ground); box-shadow: 0 1px 0 var(--line)
 .foot { position:relative; z-index:1; background: var(--g3); color:var(--tx-inv-soft); padding-block: 3.5rem 2.5rem; }
 .foot__grid { width:var(--wrap); margin-inline:auto; display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:2.5rem; }
 .foot .brand { color:var(--tx-inv); margin-bottom:1rem; display:block; }
-.foot h3 { font-family:var(--f-text); font-size:var(--step--1); letter-spacing:.16em; text-transform:uppercase;
+.foot h3 { font-family:var(--f-text); font-size:var(--step--1);
   color:var(--tx-inv-soft); margin-bottom:1rem; font-weight:600; }
 .foot ul { list-style:none; padding:0; display:flex; flex-direction:column; gap:.6rem; }
 .foot a:hover { color:var(--tx-inv); }
@@ -1414,7 +1424,7 @@ html.no-js .spk-out__list, html.no-js .spk-chap + .spk-out .spk-out__list, .spk-
 .tstrip__stage { position:sticky; top:0; height:100svh; overflow:hidden;
   display:flex; flex-direction:column; justify-content:center; }
 .tstrip__h { width: var(--wrap); margin: 0 auto clamp(1.6rem, 4vh, 2.6rem);
-  text-align:center; font-size: var(--step-3); text-wrap: balance; }
+  text-align:center; font-size: var(--h-section); text-wrap: balance; }
 .tstrip__strip { display:flex; gap: 2vw; padding-inline: 15vw; margin:0; list-style:none;
   width:max-content; transform: translateX(calc(-1 * var(--spk-x, 0px))); will-change: transform; }
 .tstrip__card { position:relative; flex: 0 0 70vw; aspect-ratio: 16 / 9; max-height: 60svh;
@@ -1438,7 +1448,7 @@ html.no-js .spk-out__list, html.no-js .spk-chap + .spk-out .spk-out__list, .spk-
 .tstrip__sub { font-size: var(--step-0); line-height:1.45; color: var(--tx-inv-soft); }
 .tstrip__sub strong, .tstrip__sub b { color: var(--tx-inv); font-weight:500; }
 .tstrip__cta { display:inline-flex; align-items:center; gap:.5rem; margin-top:.3rem;
-  font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; color: var(--tx-inv); }
+  font-size: var(--step--1); color: var(--tx-inv); }
 .tstrip__cta .arrow { width:18px; height:18px; transition: transform .3s var(--ease-out); }
 .tstrip__link:hover .tstrip__cta .arrow { transform: translateX(4px); }
 @media (max-width: 768px) {
@@ -2322,7 +2332,7 @@ body { --fill-stagger: 0.12; }
 /* "Skip": sitting on the arrow's line, centred on it, no card behind;
    only on intent */
 .pinskip__label { display:block; max-height:0; overflow:hidden; white-space:nowrap; opacity:0;
-  font-size:.78rem; line-height:1.2; letter-spacing:.18em; text-transform:uppercase; color: currentColor;
+  font-size:.8rem; line-height:1.2; color: currentColor;
   transition: max-height .3s var(--ease-out), opacity .3s var(--ease-out), margin .3s var(--ease-out); }
 .pinskip.is-intent .pinskip__label { max-height:1.4em; opacity:1; margin-bottom:-.3rem; }
 @media (prefers-reduced-motion: reduce) { .pinskip { display:none; } }
@@ -2583,3 +2593,55 @@ body { padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right,
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
+
+/* =====================================================================
+   Shared chrome: the column, header, footer and buttons are the same on
+   every page of the site.
+   ===================================================================== */
+:root { --m: 80px; --h-title: clamp(2.5rem, 1.6rem + 4vw, 5.25rem); --h-section: clamp(2.1rem, 1.3rem + 2.5vw, 3.9rem); }
+@media (max-width: 767px) { :root { --h-section: var(--step-3); } }
+@media (max-width: 1360px) { :root { --m: 40px; } }
+@media (max-width: 1023px) { :root { --m: 32px; } }
+.btn, .btn--lg { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:52px; padding:0 28px; border:0;
+  box-shadow: inset 0 0 0 1.5px var(--_bd); font:500 16px/1 var(--f-text); letter-spacing:.005em; white-space:nowrap; }
+.btn:hover { transform:none; }
+@media (min-width: 768px) {
+  :root { --wrap: min(calc(100vw - 2 * var(--m)), 1280px); --gutter: max(var(--m), calc((100vw - 1280px) / 2)); }
+  .nav, .nav.is-solid, .nav.is-mixed { height:72px; padding-block:0; padding-inline: max(var(--m), calc((100% - 1280px) / 2)); }
+  .nav.is-solid, .nav.is-mixed, html.no-js .nav { background: rgba(26,16,38,.52);
+    -webkit-backdrop-filter: blur(6px) saturate(1.3); backdrop-filter: blur(6px) saturate(1.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(244,237,225,.12); }
+  .nav[data-scheme="light"]:is(.is-solid, .is-mixed), html.no-js .nav[data-scheme="light"] { background: rgba(244,237,225,.46);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(34,24,42,.12); }
+  .nav-right { gap:40px; }
+  .nav-links { gap:32px; font:500 16px/1 var(--f-text); letter-spacing:0; }
+  .nav-links a { padding:10px 0; opacity:.88; text-decoration: underline; text-decoration-color: transparent;
+    text-decoration-thickness:1px; text-underline-offset:6px; }
+  .nav-links a::after, .nav-links a[aria-current="page"]::before { content:none; }
+  .nav-links a[aria-current="page"] { opacity:1; text-decoration-color:#E3D6E6; }
+  .nav[data-scheme="light"] .nav-links a[aria-current="page"] { text-decoration-color:#7A6884; }
+  .nav-cta { display:inline-flex; align-items:center; height:44px; padding:0 20px; border:0;
+    font:500 16px/1 var(--f-text); letter-spacing:.005em; }
+
+  .spk-close--photo-left .spk-close__h { font-size: var(--h-section); }
+}
+@media (min-width: 1001px) {
+  .spk-close--photo-left { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+@media (min-width: 768px) {
+
+  .foot { padding-block: 0 24px; }
+  .foot__grid { padding-top:56px; grid-template-columns:4fr 5fr 3fr; gap:32px; font-size:16px; line-height:1.5; }
+  .foot .brand { margin-bottom:0; }
+  .foot__grid p { margin-top:10px; color: rgba(244,237,225,.8); }
+  .foot h3 { margin-bottom:8px; font:500 16px/1.4 var(--f-text); letter-spacing:0; text-transform:none; color: rgba(244,237,225,.66); }
+  .foot ul { display:grid; gap:2px 24px; }
+  .foot__grid > div:nth-child(2) ul { grid-template-columns:1fr 1fr; grid-auto-flow:column; grid-template-rows:repeat(4, auto); }
+  .foot__grid a { display:inline-block; padding:3px 0; color: rgba(244,237,225,.8); }
+  .foot__grid a[aria-current] { color:#F4EDE1; }
+  .foot__base { margin-top:24px; padding-top:16px; gap:8px 24px; font-size:16px; color: rgba(244,237,225,.66);
+    border-top-color: rgba(244,237,225,.16); }
+}
+
+/* The accent: italic emphasis is lilac on the plum ground and ink on ivory. */
+#main > [data-scheme="dark"] em { color: #E3D6E6; }

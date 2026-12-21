@@ -99,32 +99,32 @@
         {
           "src": "assets/logos/CBC-ko.png",
           "alt": "CBC",
-          "h": "0.58"
+          "scale": "1"
         },
         {
-          "src": "assets/logos/GMA-mark.png",
+          "src": "assets/logos/gma.webp",
           "alt": "Good Morning America",
-          "h": "1.31"
+          "scale": "1.2"
         },
         {
           "src": "assets/logos/Showtime.svg.png",
           "alt": "Showtime",
-          "h": "0.6"
+          "scale": "1"
         },
         {
           "src": "assets/logos/Men_s_Health.svg.png",
           "alt": "Men's Health",
-          "h": "0.6"
+          "scale": "1"
         },
         {
-          "src": "assets/logos/TGAM-wordmark-mark.png",
+          "src": "assets/logos/globe-and-mail.webp",
           "alt": "The Globe and Mail",
-          "h": "1.05"
+          "scale": "1.2"
         },
         {
           "src": "assets/logos/1200px-Marilyn_Logo.svg.png",
           "alt": "Marilyn",
-          "h": "0.46"
+          "scale": "1.1"
         }
       ],
       "settings": {

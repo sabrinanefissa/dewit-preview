@@ -95,40 +95,40 @@
   },
   "pageGradients": {
     "home": [
-      "#3A2147",
-      "#2A1836",
-      "#1F1229",
-      "#1A1220"
+      "#251630",
+      "#1F132B",
+      "#1A1026",
+      "#120A1C"
     ],
     "about": [
-      "#3A1F3F",
-      "#2C1731",
-      "#231427",
-      "#1E1023"
+      "#251630",
+      "#1F132B",
+      "#1A1026",
+      "#120A1C"
     ],
     "keynotes": [
-      "#33224F",
-      "#271A40",
-      "#1F1534",
-      "#1B1230"
+      "#251630",
+      "#1F132B",
+      "#1A1026",
+      "#120A1C"
     ],
     "book": [
-      "#2C2756",
-      "#221F46",
-      "#1C1A3B",
-      "#181634"
+      "#251630",
+      "#1F132B",
+      "#1A1026",
+      "#120A1C"
     ],
     "speaking": [
-      "#33203D",
-      "#2A1833",
-      "#221429",
-      "#1A1220"
+      "#251630",
+      "#1F132B",
+      "#1A1026",
+      "#120A1C"
     ],
     "healthcare": [
-      "#26325E",
-      "#1E284D",
-      "#182040",
-      "#121830"
+      "#251630",
+      "#1F132B",
+      "#1A1026",
+      "#120A1C"
     ]
   },
   "schemes": {
@@ -163,12 +163,18 @@
       "veil-line": "rgba(244,237,225,0.16)"
     }
   },
+  "ivory": {
+    "home": ".patterns, .hm-stats, .hm-orgband",
+    "about": ".ab-creds, .ab-ways",
+    "book": ".bk-wall, .bk-steps",
+    "healthcare": ".hc-who, .hc-talk, .hc-logos"
+  },
   "gradientSplit": {
     "home": ".bleed",
     "about": ".ab-ways",
     "keynotes": ".quote",
     "book": ".bk-steps",
     "speaking": ".spk-hero",
-    "healthcare": ".hc-talk"
+    "healthcare": ".hc-hero"
   }
 }

@@ -26,7 +26,13 @@
       <h1 aria-label="{{ block.heading | plain }}">
       {%- for w in block.heading | words %}<span class="hero__w" aria-hidden="true" style="--i:{{ loop.index0 }}">{{ w | inline() }}</span>{% if not loop.last %} {% endif %}{% endfor -%}
       </h1>
+      {%- if block.sub %}
+      <p class="hero__sub">{{ block.sub | inline() }}</p>
+      {%- endif %}
       <div class="hero__actions">
+        {%- if block.book %}
+        <a class="hm-btn hm-btn--lg hero__book" href="{{ block.book.href | root(r) }}">{{ block.book.label | inline() }}</a>
+        {%- endif %}
         <button class="play" data-video="{{ block.play.video | root(r) }}" aria-label="{{ block.play.ariaLabel | inline() }}">
           <span class="play__ring"><svg class="play__circle" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31.5" pathLength="1"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
           <span class="play__label">{{ block.play.label | inline() }}<small>{{ block.play.small | inline() }}</small></span>

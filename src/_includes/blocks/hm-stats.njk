@@ -1,7 +1,20 @@
-  {# Proof in numbers, as one sentence; the figures count up once in view #}
-  <section class="hm hm-stats"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %}>
-    <p class="hm-eyebrow hm-stats__eyebrow hm-reveal">{{ block.eyebrow | inline() }}</p>
-    <p class="hm-stats__line hm-reveal">
-      {% for c in block.counters %}{% if not loop.first %} {% endif %}<span class="hm-stats__n"><span data-hm-count="{{ c.value }}"{% if c.suffix %} data-suffix="{{ c.suffix }}"{% endif %}>{{ c.value | thousands }}{{ c.suffix }}</span></span> {{ c.label | inline() }}{% endfor %}
-    </p>
+  {# Proof in numbers: a heading over three figures, each with its line
+     under it; the figures count up once in view #}
+  <section class="hm hm-stats"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %}{% if block.heading %} aria-labelledby="{{ block.id }}-h"{% endif %}>
+    <div class="hm-stats__inner">
+      {%- if block.heading %}
+      <h2 class="hm-stats__h hm-reveal" id="{{ block.id }}-h">{{ block.heading | inline() }}</h2>
+      {%- endif %}
+      <ul class="hm-stats__row hm-reveal">
+      {%- for c in block.counters %}
+        <li><span class="hm-stats__n"><span data-hm-count="{{ c.value }}"{% if c.suffix %} data-suffix="{{ c.suffix }}"{% endif %}>{{ c.value | thousands }}{{ c.suffix }}</span></span><span class="hm-stats__l">{{ c.label | inline() }}</span></li>
+      {%- endfor %}
+      </ul>
+      {%- if block.quote %}
+      <figure class="hm-stats__q hm-reveal">
+        <blockquote><p>{{ block.quote.text | inline() }}</p></blockquote>
+        <figcaption>{{ block.quote.by | inline() }}</figcaption>
+      </figure>
+      {%- endif %}
+    </div>
   </section>

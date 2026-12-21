@@ -22,7 +22,7 @@
 .bk-intro__media { position: relative; overflow: hidden; }
 .bk-intro__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 56% 30%;
   filter: var(--img-filter); }
-.bk-intro__h { font-size: clamp(3rem, 1.6rem + 3.4vw, 5.2rem); font-weight: 320; line-height: .92;
+.bk-intro__h { font-size: var(--h-title); font-weight: 320; line-height: .92;
   letter-spacing: -0.04em; max-width: 7ch; color: var(--tx); }
 .bk-intro__lead { margin-top: clamp(1rem, 2.2vh, 1.4rem); max-width: 30ch; font-size: var(--step-1);
   line-height: 1.4; color: var(--tx-soft); text-wrap: pretty; }
@@ -238,7 +238,7 @@
    --------------------------------------------------------------------- */
 .bk-wall { --logo-h: clamp(54px, 4.8vw, 72px); color: var(--tx); padding-block: clamp(4rem, 7vw, 7rem) clamp(3rem, 5vw, 5rem); }
 .bk-wall__inner { width: var(--wrap); margin-inline: auto; }
-.bk-wall__h { margin: 0 auto clamp(2.2rem, 4vw, 3.4rem); text-align: center; font-size: clamp(2.3rem, 1.4rem + 2.6vw, 4.2rem);
+.bk-wall__h { margin: 0 auto clamp(2.2rem, 4vw, 3.4rem); text-align: center; font-size: var(--h-section);
   font-weight: 330; letter-spacing: -0.03em; line-height: 1.02; text-wrap: balance; color: var(--tx); }
 .bk-wall__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
   border: 1px solid var(--line-strong); }
@@ -246,6 +246,8 @@
   padding: 1.4rem 1.5rem; box-shadow: 0 0 0 .5px var(--line-strong); }
 .bk-wall__cell img { display: block; height: calc(var(--logo-h) * var(--s, 1)); width: auto; max-width: 100%;
   object-fit: contain; filter: var(--logo-filter); }
+.bk-wall__grid { background: #FBF8F2; }
+.bk-wall__cell img.is-sized { width: calc(var(--w) * 1.15px); height: calc(var(--h) * 1.15px); max-width: 100%; filter: none; }
 .bk-wall__cell--invite { grid-column: span 2; padding: .8rem; align-items: stretch; }
 .bk-wall__card { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px;
   padding: 1.2rem clamp(1.2rem, 2vw, 2rem); border: 1px solid color-mix(in srgb, var(--tx) 55%, transparent); border-radius: var(--radius);
@@ -268,6 +270,8 @@
   transition: opacity .6s var(--ease-out) .25s, transform var(--dur-fast) var(--ease-out); }
 .bk-wall__grid.is-armed .is-in img, .bk-wall__grid.is-armed .is-in .bk-wall__card { opacity: 1; transform: none; }
 .bk-wall__grid.is-armed .is-in img { filter: var(--logo-filter); }
+.bk-wall__grid.is-armed .bk-wall__cell img.is-sized { filter: blur(3px); }
+.bk-wall__grid.is-armed .is-in img.is-sized { filter: none; }
 .bk-wall__grid.is-armed .is-in .bk-wall__say, .bk-wall__grid.is-armed .is-in .arrow { opacity: 1; }
 @media (max-width: 1100px) {
   .bk-wall__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -289,9 +293,9 @@
    stretch of the hairline (js/book.js arms the faint state; without it,
    or with reduced motion, every step shows lit). Under them, the steps in
    detail in one drop-down. */
-.bk-steps { color: var(--tx); padding-block: clamp(4rem, 7vw, 7rem) clamp(1.5rem, 3vw, 2.5rem); }
+.bk-steps { color: var(--tx); padding-block: clamp(4rem, 7vw, 7rem) clamp(3.5rem, 6vw, 5.5rem); }
 .bk-steps__grid { width: var(--wrap); margin-inline: auto; }
-.bk-steps__h { font-size: clamp(2.3rem, 1.4rem + 2.6vw, 4.2rem); font-weight: 330; letter-spacing: -0.03em; line-height: 1.02;
+.bk-steps__h { font-size: var(--h-section); font-weight: 330; letter-spacing: -0.03em; line-height: 1.02;
   color: var(--tx); margin-bottom: clamp(2.2rem, 4vw, 3.6rem); }
 .bk-stops { list-style: none; margin: 0 0 clamp(2.6rem, 5vw, 4rem); padding: 0; display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -326,7 +330,7 @@
 .bk-steps__list li { counter-increment: bk; display: grid; grid-template-columns: clamp(3.2rem, 6vw, 4.6rem) minmax(0, 1fr);
   column-gap: clamp(.8rem, 2vw, 1.4rem); padding-block: clamp(1rem, 2vw, 1.5rem); border-bottom: 1px solid var(--line); }
 .bk-steps__list li:last-child { border-bottom: 0; }
-.bk-steps__list li::before { content: counter(bk); grid-row: 1 / span 2; font-family: var(--f-display); font-style: italic;
+.bk-steps__list li::before { content: counter(bk); grid-row: 1 / span 2; font-family: var(--f-display);
   font-weight: 300; font-size: var(--step-3); line-height: .9; color: var(--accent); font-variant-numeric: lining-nums; }
 .bk-steps__t { font-family: var(--f-display); font-weight: 380; font-size: var(--step-1); line-height: 1.2; letter-spacing: -0.012em; color: var(--tx); }
 .bk-steps__d { margin-top: .35rem; font-size: var(--step-0); line-height: 1.55; color: var(--tx-soft); max-width: 56ch; }

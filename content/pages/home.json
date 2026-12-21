@@ -46,6 +46,11 @@
         "mp4Sm": "assets/video/hero-loop-720.mp4"
       },
       "heading": "Connection *changes* everything.",
+      "sub": "Keynotes and workshops on human connection and relational intelligence for leaders, executive teams, conferences, associations and healthcare organizations.",
+      "book": {
+        "label": "Book Stephen",
+        "href": "book/"
+      },
       "play": {
         "video": "assets/video/reel-720.mp4",
         "ariaLabel": "Watch Stephen speak",
@@ -53,8 +58,154 @@
         "small": "The reel"
       },
       "meta": [
-        "Human connection & relational intelligence",
         "**170** keynotes"
+      ],
+      "settings": {}
+    },
+    {
+      "type": "hm-stats",
+      "id": "numbers",
+      "anchor": false,
+      "enabled": true,
+      "heading": "The results are human.",
+      "counters": [
+        {
+          "value": 170,
+          "suffix": "",
+          "label": "keynotes delivered."
+        },
+        {
+          "value": 7000,
+          "suffix": "+",
+          "label": "leaders in the room."
+        },
+        {
+          "value": 20,
+          "suffix": "+",
+          "label": "years learning how people connect."
+        }
+      ],
+      "quote": {
+        "text": "“Your participation was instrumental in making the Annual Meeting a wonderful experience for our members. The Program Development Committee spent a great deal of time selecting the right people for our program. We are so grateful they selected YOU!”",
+        "by": "Michelle L. Hoesly, President, Million Dollar Round Table"
+      },
+      "settings": {}
+    },
+    {
+      "type": "hm-orgband",
+      "id": "trusted",
+      "anchor": false,
+      "enabled": true,
+      "ariaLabel": "Organizations Stephen has worked with, and media features",
+      "lanes": [
+        {
+          "label": "Where Stephen has spoken",
+          "logos": [
+            {
+              "src": "assets/logos/reckitt.svg",
+              "alt": "Reckitt",
+              "w": 90,
+              "h": 47
+            },
+            {
+              "src": "assets/logos/mdrt.svg",
+              "alt": "MDRT",
+              "name": "Million Dollar Round Table",
+              "quote": "Your participation was instrumental in making the Annual Meeting a wonderful experience for our members. The Program Development Committee spent a great deal of time selecting the right people for our program. We are so grateful they selected YOU!",
+              "by": "Michelle L. Hoesly, President, Million Dollar Round Table",
+              "w": 132,
+              "h": 38
+            },
+            {
+              "src": "assets/logos/uoft.svg",
+              "alt": "University of Toronto",
+              "w": 160,
+              "h": 76
+            },
+            {
+              "src": "assets/logos/tmu.svg",
+              "alt": "Toronto Metropolitan University",
+              "quote": "Your high energy, engaging and interactive delivery had our participants both learning and laughing. You were able to create a comfortable and safe space for people to share and ask questions. We have had nothing but positive feedback from the attendees.",
+              "by": "Luisa Barton, Faculty & Coordinator, PHCNP Program, Graduate Studies, Toronto Metropolitan University",
+              "w": 84,
+              "h": 46
+            },
+            {
+              "src": "assets/logos/george-brown.svg",
+              "alt": "George Brown Polytechnic",
+              "w": 83,
+              "h": 54
+            },
+            {
+              "src": "assets/logos/laurentian.svg",
+              "alt": "Laurentian University",
+              "w": 164,
+              "h": 30
+            },
+            {
+              "src": "assets/logos/lakeridge-health.svg",
+              "alt": "Lakeridge Health",
+              "w": 125,
+              "h": 40
+            },
+            {
+              "src": "assets/logos/toronto-academy-of-dentistry-ko.png",
+              "alt": "Toronto Academy of Dentistry",
+              "w": 132,
+              "h": 80
+            },
+            {
+              "src": "assets/logos/neso.webp",
+              "alt": "Northeastern Society of Orthodontists",
+              "name": "Northeastern Society of Orthodontists",
+              "w": 150,
+              "h": 28
+            },
+            {
+              "src": "assets/logos/osot.webp",
+              "alt": "Ontario Society of Occupational Therapy",
+              "w": 184,
+              "h": 27
+            }
+          ]
+        },
+        {
+          "label": "As seen on",
+          "logos": [
+            {
+              "src": "assets/logos/CBC-ko.png",
+              "alt": "CBC",
+              "name": "Canadian Broadcasting Corporation",
+              "scale": "1"
+            },
+            {
+              "src": "assets/logos/gma.webp",
+              "alt": "Good Morning America",
+              "scale": "1.2"
+            },
+            {
+              "src": "assets/logos/Showtime.svg.png",
+              "alt": "Showtime",
+              "scale": "1"
+            },
+            {
+              "src": "assets/logos/Men_s_Health.svg.png",
+              "alt": "Men's Health",
+              "scale": "1"
+            },
+            {
+              "src": "assets/logos/globe-and-mail.webp",
+              "alt": "The Globe and Mail",
+              "scale": "1.2"
+            },
+            {
+              "src": "assets/logos/1200px-Marilyn_Logo.svg.png",
+              "alt": "Marilyn",
+              "name": "The Marilyn Denis Show",
+              "scale": "1.1"
+            }
+          ]
+        }
       ],
       "settings": {}
     },
@@ -63,7 +214,6 @@
       "id": "thread",
       "enabled": true,
       "ariaLabel": "What the work is about",
-      "eyebrow": "The through-line",
       "bg": [
         "assets/img/line-greet-520.webp",
         "assets/img/line-room-520.webp",
@@ -269,139 +419,6 @@
       "settings": {}
     },
     {
-      "type": "hm-stats",
-      "id": "numbers",
-      "anchor": false,
-      "enabled": true,
-      "eyebrow": "The results are human.",
-      "counters": [
-        {
-          "value": 7000,
-          "suffix": "+",
-          "label": "leaders in the room."
-        },
-        {
-          "value": 170,
-          "suffix": "",
-          "label": "keynotes delivered."
-        },
-        {
-          "value": 20,
-          "suffix": "+",
-          "label": "years learning how people connect."
-        }
-      ],
-      "settings": {}
-    },
-    {
-      "type": "hm-orgband",
-      "id": "trusted",
-      "anchor": false,
-      "enabled": true,
-      "ariaLabel": "Organizations Stephen has worked with, and media features",
-      "lanes": [
-        {
-          "label": "Where Stephen has spoken",
-          "logos": [
-            {
-              "src": "assets/logos/Reckitt-Logo-ko.png",
-              "alt": "Reckitt",
-              "scale": "1"
-            },
-            {
-              "src": "assets/logos/mdrt-logo-ko.png",
-              "alt": "MDRT",
-              "name": "Million Dollar Round Table",
-              "quote": "Your participation was instrumental in making the Annual Meeting a wonderful experience for our members. The Program Development Committee spent a great deal of time selecting the right people for our program. We are so grateful they selected YOU!",
-              "by": "Michelle L. Hoesly, President, Million Dollar Round Table",
-              "scale": "1"
-            },
-            {
-              "src": "assets/logos/U-of-T-Logo-Blue-Horiz-ko.png",
-              "alt": "University of Toronto",
-              "scale": "1"
-            },
-            {
-              "src": "assets/logos/tmu.png",
-              "alt": "Toronto Metropolitan University",
-              "quote": "Your high energy, engaging and interactive delivery had our participants both learning and laughing. You were able to create a comfortable and safe space for people to share and ask questions. We have had nothing but positive feedback from the attendees.",
-              "by": "Luisa Barton, Faculty & Coordinator, PHCNP Program, Graduate Studies, Toronto Metropolitan University",
-              "scale": "1"
-            },
-            {
-              "src": "assets/logos/george-brown-college.svg",
-              "alt": "George Brown College",
-              "scale": "1"
-            },
-            {
-              "src": "assets/logos/laurentian-university-vector-logo-ko.png",
-              "alt": "Laurentian University",
-              "scale": "1.1"
-            },
-            {
-              "src": "assets/logos/lakeridge-health.png",
-              "alt": "Lakeridge Health",
-              "scale": "1.2"
-            },
-            {
-              "src": "assets/logos/toronto-academy-of-dentistry-ko.png",
-              "alt": "Toronto Academy of Dentistry",
-              "scale": "1.2"
-            },
-            {
-              "src": "assets/logos/NESO_Logo_Vert_CMYK-ko.png",
-              "alt": "NESO",
-              "name": "Northeastern Society of Orthodontists",
-              "scale": "1"
-            },
-            {
-              "src": "assets/logos/osot.png",
-              "alt": "Ontario Society of Occupational Therapists",
-              "scale": "1.1"
-            }
-          ]
-        },
-        {
-          "label": "As seen on",
-          "logos": [
-            {
-              "src": "assets/logos/CBC-ko.png",
-              "alt": "CBC",
-              "name": "Canadian Broadcasting Corporation",
-              "scale": "1"
-            },
-            {
-              "src": "assets/logos/gma.webp",
-              "alt": "Good Morning America",
-              "scale": "1.2"
-            },
-            {
-              "src": "assets/logos/Showtime.svg.png",
-              "alt": "Showtime",
-              "scale": "1"
-            },
-            {
-              "src": "assets/logos/Men_s_Health.svg.png",
-              "alt": "Men's Health",
-              "scale": "1"
-            },
-            {
-              "src": "assets/logos/globe-and-mail.webp",
-              "alt": "The Globe and Mail",
-              "scale": "1.2"
-            },
-            {
-              "src": "assets/logos/1200px-Marilyn_Logo.svg.png",
-              "alt": "Marilyn",
-              "name": "The Marilyn Denis Show",
-              "scale": "1.1"
-            }
-          ]
-        }
-      ],
-      "settings": {}
-    },
-    {
       "type": "keynotes",
       "id": "keynotes",
       "enabled": true,
@@ -409,7 +426,6 @@
       "ctaLabel": "Explore",
       "cards": [
         {
-          "tag": "Signature keynote",
           "sub": "**Trust, performance, retention.** How relational intelligence fuels all three, especially when pressure is high and connection is strained.",
           "accent": "violet",
           "href": "keynotes/#lead-human",
@@ -464,7 +480,6 @@
       "id": "how",
       "enabled": true,
       "ariaLabel": "What happens when you book",
-      "eyebrow": "How it works",
       "heading": "From the first email to the last question in the room.",
       "steps": [
         {

@@ -2,7 +2,7 @@
        With a portrait (block.portrait): the words across seven of twelve
        columns, the person's portrait in a 4:5 frame in the other five,
        their name, role and organisation under it, the organisation's
-       logo (block.logo) small in the text colour. block.side puts the
+       logo (block.logo) small on an ivory chip. block.side puts the
        portrait on the left or the right (default right).
        Without one: the words across all twelve columns as display type,
        each of block.lines a step smaller than the one before (the lines
@@ -41,7 +41,7 @@
           {%- endif %}
           {%- if block.organization %}
           <span class="quote__org">
-            {%- if block.logo and block.logo.src %}{% set la = block.logo.src | aspect %}<span class="quote__logo logo-tint" aria-hidden="true" style="--logo-src:url('{{ block.logo.src | root(r) }}');aspect-ratio:{{ la or 3 }}"></span>{% endif -%}
+            {%- if block.logo and block.logo.src %}<img class="quote__logo" src="{{ block.logo.src | root(r) }}" alt="" loading="lazy" decoding="async">{% endif -%}
             <span class="quote__orgname">{{ block.organization | inline() }}</span></span>
           {%- endif %}
         </span>

@@ -167,3 +167,17 @@ html[data-page="{{ slug }}"] #main > {{ sel }} ~ :not([data-scheme])
   --nav-ground: color-mix(in srgb, var(--g3) 94%, transparent);
   --logo-filter: brightness(0) invert(1);
 }
+
+/* =====================================================================
+   Ivory sections: the light ground that breaks up the plum. theme.ivory
+   lists them per page; each takes the ink scheme.
+   ===================================================================== */
+{%- for slug, sel in theme.ivory %}
+html[data-page="{{ slug }}"][data-page][data-page] #main > :is({{ sel }}) {
+{{- scheme(theme.schemes.light) }}
+  --logo-filter: brightness(0) invert(.11);
+  background: linear-gradient(180deg, #F3ECE2 0%, #EDE4D7 100%);
+  background-blend-mode: normal;
+}
+html[data-page="{{ slug }}"][data-page][data-page] #main > :is({{ sel }}) + :is({{ sel }}) { background: #EDE4D7; }
+{%- endfor %}

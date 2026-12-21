@@ -11,11 +11,11 @@
         </div>
         <div class="hm-steps__grade" aria-hidden="true"></div>
         <div class="hm-steps__copy">
-          <p class="hm-eyebrow">{{ block.eyebrow | inline() }}</p>
+          {%- if block.eyebrow %}<p class="hm-eyebrow">{{ block.eyebrow | inline() }}</p>{% endif %}
           <h2>{{ block.heading | inline() }}</h2>
           <ol class="hm-steps__list">
           {%- for s in block.steps %}
-            <li{% if loop.first %} class="is-on"{% endif %}><span class="hm-steps__n">{{ loop.index | pad2 }}</span><span class="hm-steps__t">{{ s.title | inline() }}</span><span class="hm-steps__d">{{ s.text | inline() }}</span></li>
+            <li{% if loop.first %} class="is-on"{% endif %}><span class="hm-steps__n">{{ loop.index }}</span><span class="hm-steps__t">{{ s.title | inline() }}</span><span class="hm-steps__d">{{ s.text | inline() }}</span></li>
           {%- endfor %}
           </ol>
           {%- if block.link %}

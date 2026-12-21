@@ -15,7 +15,7 @@
     <div class="hm-thread__rail" aria-hidden="true"><i></i><b></b></div>
 
     <div class="hm-thread__inner">
-      <p class="hm-thread__eyebrow">{{ block.eyebrow | inline() }}</p>
+      {%- if block.eyebrow %}<p class="hm-thread__eyebrow">{{ block.eyebrow | inline() }}</p>{% endif %}
       <div class="hm-thread__stations">
       {%- for s in block.stations %}
         <article class="hm-station {{ 'is-odd' if loop.index % 2 else 'is-even' }}{% if s.pillar %} is-pillar{% endif %}">

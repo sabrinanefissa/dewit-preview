@@ -34,7 +34,7 @@
       {%- endif %}
       <ul class="bk-wall__grid" data-bk-wall>
       {%- for logo in lg.items %}
-        <li class="bk-wall__cell"><img src="{{ logo.src | root(r) }}" alt="{{ logo.alt | inline() }}" loading="lazy" decoding="async"{% if logo.scale %} style="--s:{{ logo.scale | plain }}"{% endif %}></li>
+        <li class="bk-wall__cell"><img src="{{ logo.src | root(r) }}" alt="{{ logo.alt | inline() }}" loading="lazy" decoding="async"{% if logo.w %} class="is-sized" style="--w:{{ logo.w }};--h:{{ logo.h }}"{% elif logo.scale %} style="--s:{{ logo.scale | plain }}"{% endif %}></li>
       {%- endfor %}
       {%- if lg.invite and lg.invite.label %}
         {%- set ih = lg.invite.href or '#enquiry' %}

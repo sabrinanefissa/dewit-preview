@@ -8,21 +8,18 @@
     "title": "Speaker for Health Care & Long-Term Care Teams | Dr. Stephen de Wit",
     "description": "Keynotes and workshops for hospitals, long-term care, caregiving teams and healthcare associations.",
     "url": "https://drdewit.com/healthcare/",
-    "image": "https://drdewit.com/assets/img/hc-hero-1536.webp"
+    "image": "https://drdewit.com/assets/img/hc-listen-1920.webp"
   },
   "preload": {
-    "href": "assets/img/hc-hero-1152.webp",
-    "sizes": "(max-width: 900px) 100vw, 58vw"
+    "href": "assets/img/hc-listen-1920.webp",
+    "sizes": "(max-width: 767px) 100vw, 72vw"
   },
   "jsonld": false,
   "lightbox": false,
   "styles": [
-    "css/dd.css",
-    "css/healthcare.css",
-    "css/quote.css"
+    "css/healthcare.css"
   ],
   "scripts": [
-    "js/dd.js",
     "js/healthcare.js"
   ],
   "comments": {
@@ -39,11 +36,10 @@
       "lead": "Keynotes and workshops for hospitals, long-term care and the teams who look after other people for a living.",
       "proof": "**20+** years as a therapist, researcher and speaker, including research with people living with dementia.",
       "image": {
-        "src": "assets/img/hc-hero-1152.webp",
-        "sizes": "(max-width: 900px) 100vw, 58vw",
-        "alt": "Dr. Stephen de Wit standing in a bright event room, speaking to the people at the tables",
-        "position": "47% 50%",
-        "mobilePosition": "46% 50%"
+        "src": "assets/img/hc-listen-1920.webp",
+        "mobileSrc": "assets/img/hc-listen-tall-768.webp",
+        "sizes": "(max-width: 767px) 100vw, 72vw",
+        "alt": "Dr. Stephen de Wit leaning on a theatre seat, listening to two people in the audience"
       },
       "cta": {
         "label": "Book Stephen",
@@ -64,30 +60,26 @@
       "items": [
         {
           "title": "Hospitals and health systems",
-          "text": "Physicians, nurses, allied health and the leaders who support them.",
-          "art": "assets/img/hc-hospital-768.webp",
-          "artMove": "assets/img/hc-hospital-b-768.webp"
+          "text": "Physicians, nurses, allied health and the leaders who support them."
         },
         {
           "title": "Long-term care",
-          "text": "Teams caring for residents and their families over months and years.",
-          "art": "assets/img/hc-ltc-768.webp",
-          "artMove": "assets/img/hc-ltc-b-768.webp"
+          "text": "Teams caring for residents and their families over months and years."
         },
         {
           "title": "Caregiving teams",
-          "text": "Home and community care teams who show up for other people's hardest days.",
-          "art": "assets/img/hc-home-768.webp",
-          "artMove": "assets/img/hc-home-b-768.webp"
+          "text": "Home and community care teams who show up for other people's hardest days."
         },
         {
           "title": "Healthcare associations",
-          "text": "Conferences, annual meetings and professional development days.",
-          "art": "assets/img/hc-assoc-768.webp",
-          "artMove": "assets/img/hc-assoc-b-768.webp"
+          "text": "Conferences, annual meetings and professional development days."
         }
       ],
-      "settings": {}
+      "settings": {},
+      "image": {
+        "src": "assets/img/hc-hall-768.webp",
+        "alt": "A full auditorium seen from the back rows, Stephen on stage"
+      }
     },
     {
       "type": "hc-out",
@@ -97,27 +89,26 @@
       "heading": "What the room walks out with.",
       "words": [
         {
-          "text": "Caregiver load",
-          "art": "assets/img/hc-out-load-480.webp"
+          "text": "Caregiver load"
         },
         {
-          "text": "Difficult conversations",
-          "art": "assets/img/hc-out-talk-480.webp"
+          "text": "Difficult conversations"
         },
         {
-          "text": "Compassion and boundaries",
-          "art": "assets/img/hc-out-boundary-480.webp"
+          "text": "Compassion and boundaries"
         },
         {
-          "text": "Trust under pressure",
-          "art": "assets/img/hc-out-trust-480.webp"
+          "text": "Trust under pressure"
         },
         {
-          "text": "Staying connected",
-          "art": "assets/img/hc-out-connected-480.webp"
+          "text": "Staying connected"
         }
       ],
-      "settings": {}
+      "settings": {},
+      "image": {
+        "src": "assets/img/hc-walk-1152.webp",
+        "alt": "Stephen on stage with his arms held wide, hands raised in the front rows"
+      }
     },
     {
       "type": "hc-talk",
@@ -168,7 +159,7 @@
       "settings": {}
     },
     {
-      "type": "quote",
+      "type": "hc-quote",
       "id": "quote",
       "anchor": false,
       "enabled": true,
@@ -183,7 +174,8 @@
         "We have had nothing but positive feedback from the attendees."
       ],
       "bg": {
-        "src": "assets/img/hc-quote-room-920.webp",
+        "src": "assets/img/hc-open-1920.webp",
+        "mobileSrc": "assets/img/hc-open-tall-768.webp",
         "alt": ""
       }
     },
@@ -195,34 +187,35 @@
       "heading": "Health organizations and professional bodies Stephen has spoken for",
       "logos": [
         {
-          "src": "assets/logos/Lakeridge-mark.png",
+          "src": "assets/logos/lakeridge-health.svg",
           "alt": "Lakeridge Health",
-          "scale": "1"
+          "scale": "1.1"
         },
         {
-          "src": "assets/logos/cahspr-logo-home-bi-1.webp",
-          "alt": "Canadian Association for Health Services and Policy Research (CAHSPR)",
-          "scale": "1.18"
-        },
-        {
-          "src": "assets/logos/OSOT-mark.png",
+          "src": "assets/logos/osot.webp",
           "alt": "Ontario Society of Occupational Therapists",
-          "scale": "0.62"
+          "scale": "0.5"
         },
         {
-          "src": "assets/logos/NESO_Logo_Vert_CMYK-ko.png",
+          "src": "assets/logos/neso.webp",
           "alt": "Northeastern Society of Orthodontists",
-          "scale": "1"
+          "scale": "0.5"
         },
         {
           "src": "assets/logos/CAO-ACO-logo.png",
           "alt": "Canadian Association of Orthodontists",
-          "scale": "0.7"
+          "scale": "0.62"
         },
         {
           "src": "assets/logos/toronto-academy-of-dentistry-ko.png",
           "alt": "Toronto Academy of Dentistry",
-          "scale": "1.22"
+          "scale": "1.15"
+        },
+        {
+          "src": "assets/logos/cahspr-logo-home-bi-1.webp",
+          "alt": "Canadian Association for Health Services and Policy Research (CAHSPR)",
+          "scale": "1.2",
+          "dark": true
         }
       ],
       "settings": {}
@@ -238,14 +231,13 @@
         "href": "book/"
       },
       "image": {
-        "src": "assets/img/meet-1920.webp",
-        "sizes": "100vw",
+        "src": "assets/img/hc-seated-1152.webp",
+        "sizes": "(max-width: 767px) 100vw, 32vw",
         "position": "50% 30%",
-        "mobilePosition": "72% 50%",
-        "alt": "Dr. Stephen de Wit in a dark jacket, leaning against a window frame and smiling"
+        "alt": "Dr. Stephen de Wit seated in a dark jacket, smiling, his hands together"
       },
       "settings": {},
-      "layout": "photo-left",
+      "layout": "portrait",
       "next": {
         "label": "The three keynotes",
         "href": "keynotes/"

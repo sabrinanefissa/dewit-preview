@@ -45,44 +45,52 @@
         "label": "Where Stephen has spoken.",
         "items": [
           {
-            "src": "assets/logos/Reckitt-Logo-ko.png",
+            "src": "assets/logos/reckitt.svg",
             "alt": "Reckitt",
-            "scale": "1.0"
+            "w": 90,
+            "h": 47
           },
           {
-            "src": "assets/logos/mdrt-logo-ko.png",
+            "src": "assets/logos/mdrt.svg",
             "alt": "MDRT",
-            "scale": "0.7"
+            "w": 132,
+            "h": 38
           },
           {
-            "src": "assets/logos/U-of-T-Logo-Blue-Horiz-ko.png",
+            "src": "assets/logos/uoft.svg",
             "alt": "University of Toronto",
-            "scale": "0.85"
+            "w": 160,
+            "h": 76
           },
           {
-            "src": "assets/logos/tmu-mark-white.png",
+            "src": "assets/logos/tmu.svg",
             "alt": "Toronto Metropolitan University",
-            "scale": "1.08"
+            "w": 84,
+            "h": 46
           },
           {
-            "src": "assets/logos/george-brown-mark-white.png",
-            "alt": "George Brown College",
-            "scale": "1.2"
+            "src": "assets/logos/george-brown.svg",
+            "alt": "George Brown Polytechnic",
+            "w": 83,
+            "h": 54
           },
           {
-            "src": "assets/logos/Lakeridge-mark.png",
+            "src": "assets/logos/lakeridge-health.svg",
             "alt": "Lakeridge Health",
-            "scale": "1.06"
+            "w": 125,
+            "h": 40
           },
           {
-            "src": "assets/logos/OSOT-mark.png",
-            "alt": "Ontario Society of Occupational Therapists",
-            "scale": "0.64"
+            "src": "assets/logos/osot.webp",
+            "alt": "Ontario Society of Occupational Therapy",
+            "w": 184,
+            "h": 27
           },
           {
             "src": "assets/logos/toronto-academy-of-dentistry-ko.png",
             "alt": "Toronto Academy of Dentistry",
-            "scale": "1.1"
+            "w": 132,
+            "h": 80
           }
         ],
         "invite": {

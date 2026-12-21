@@ -331,6 +331,7 @@
   const stageScrim = $('.stage__scrim');
   const lift = $('.hero__lift');
   const quote = $('.quote');
+  const light = [$('.trusted'), $('.planners')];
   const qTop = $('.quote__top');
   const qVeil = $('.quote__veil');
   const qFig = $('.quote__fig');
@@ -384,8 +385,9 @@
     const desk = !PHONE;
     const qb = quote.getBoundingClientRect();
     const hH = hdr.offsetHeight;
-    hdr.classList.toggle('is-day', qb.top < hH * 0.5 && qb.bottom > hH * 0.5 && (!desk || RM || qs > 0.6));
-    pbar.classList.toggle('is-day', PHONE && qb.top < vh - 32 && qb.bottom > vh - 32);
+    const over = (y) => light.some((el) => { const b = el.getBoundingClientRect(); return b.top < y && b.bottom > y; });
+    hdr.classList.toggle('is-day', over(hH * 0.5) || (qb.top < hH * 0.5 && qb.bottom > hH * 0.5 && (!desk || RM || qs > 0.6)));
+    pbar.classList.toggle('is-day', PHONE && (over(vh - 32) || (qb.top < vh - 32 && qb.bottom > vh - 32)));
     if (RM) return;
 
     const sTop = stage.getBoundingClientRect().top;

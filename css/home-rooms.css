@@ -75,8 +75,8 @@
 
 .patterns__cap { display:flex; flex-direction:column; align-items:center; text-align:center;
   margin-top: clamp(.8rem, 1.6vw, 1.3rem); max-width: 30ch; }
-.patterns__label { font-family: var(--f-text); font-size: var(--step--1); font-weight:500; letter-spacing:.16em;
-  text-transform:uppercase; color: var(--accent-2); transition: color .5s var(--ease-out); }
+.patterns__label { font-family: var(--f-text); font-size: var(--step--1); font-weight:500;
+  color: var(--accent-2); transition: color .5s var(--ease-out); }
 .patterns__lines { display:grid; margin-top:.55rem; font-family: var(--f-display); font-weight:340;
   font-size: var(--step-1); line-height:1.25; letter-spacing:-0.01em; color: var(--tx-inv); text-wrap: balance; }
 .patterns__line { grid-area: 1 / 1; }
