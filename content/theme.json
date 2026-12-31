@@ -164,7 +164,7 @@
     }
   },
   "ivory": {
-    "home": ".patterns, .home-credentials",
+    "home": ".patterns, .home-credentials, .hm-care",
     "about": ".ab-creds, .ab-ways",
     "book": ".bk-wall, .bk-steps",
     "healthcare": ".hc-who, .hc-talk, .hc-logos"

@@ -1,23 +1,25 @@
-  {# Healthcare: photo down the right side, the offer beside it #}
-  <section class="hm hm-care"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %}>
-    <div class="hm-media hm-media--warm">
-      <img class="hm-clip" src="{{ block.image.src | root(r) }}"
-           {%- set ss1 = block.image.src | srcset(r) %}{% if ss1 %} srcset="{{ ss1 }}"{% endif %}
-           sizes="{{ block.image.sizes or '(max-width:1024px) 100vw, 48vw' }}" alt="{{ block.image.alt | inline() }}" decoding="async">
-    </div>
-    <div class="hm-care__inner">
+  <section class="hm hm-care"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="care-title">
+    <div class="hm-care__spread">
+      <header class="hm-care__cover hm-reveal">
+        {% set sources = block.image.src | srcset(r) %}
+        <img src="{{ block.image.src | root(r) }}"{% if sources %} srcset="{{ sources }}" sizes="{{ block.image.sizes }}"{% endif %} alt="{{ block.image.alt | inline() }}" loading="lazy" decoding="async">
+        <p>Healthcare</p>
+        {%- set lines = block.heading.split(", ") %}
+        <h2 id="care-title"><span>{{ lines[0] | inline() }}{% if lines.length > 1 %},{% endif %}</span>{% if lines.length > 1 %} <span>{{ lines.slice(1) | join(", ") | replace("*.", ".*") | replace("it all", "it all") | inline() }}</span>{% endif %}</h2>
+      </header>
       <div class="hm-care__body hm-reveal">
-        <h2>{{ block.heading | inline() }}</h2>
-        <p class="hm-lead"{% if block.leadStyle %} style="{{ block.leadStyle }}"{% endif %}>{{ block.lead | inline() }}</p>
-        <ul class="hm-care__list">
-          {% for it in block.items %}<li>{{ it | inline() }}</li>{% endfor %}
+        <p class="hm-care__lead">{{ block.lead | inline() }}</p>
+        <ul class="hm-care__list" role="list">
+          {% for it in block.items %}<li><span aria-hidden="true">{{ loop.index }}</span>{{ it | inline() }}</li>{% endfor %}
         </ul>
+        <div class="hm-care__actions">
         {%- if block.cta %}
-        <div class="hm-care__cta"><a class="hm-btn hm-btn--inv" href="{{ block.cta.href | root(r) }}">{{ block.cta.label | inline() }}</a></div>
+        <a class="hm-care__cta" href="{{ block.cta.href | root(r) }}">{{ block.cta.label | inline() }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         {%- endif %}
         {%- if block.route and block.route.href %}
         <p class="hm-care__route">{{ block.route.text | inline() }} <a class="hm-care__route-link" href="{{ block.route.href | root(r) }}">{{ block.route.label | inline() }}<svg class="hm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         {%- endif %}
+        </div>
       </div>
     </div>
   </section>

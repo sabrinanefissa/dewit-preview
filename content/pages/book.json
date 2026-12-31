@@ -451,10 +451,10 @@
       "anchor": false,
       "enabled": true,
       "image": {
-        "src": "assets/img/bk-seated-1536.webp",
+        "src": "assets/img/workshop-floor-1536.webp",
         "sizes": "100vw",
-        "alt": "Dr. Stephen de Wit seated on a stage, talking with open hands",
-        "position": "72% 40%",
+        "alt": "Dr. Stephen de Wit speaking to workshop participants",
+        "position": "50% 40%",
         "mobilePosition": "50% 40%"
       }
     }

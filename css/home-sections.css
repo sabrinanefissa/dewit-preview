@@ -437,30 +437,73 @@ html:not(.hm-js) .hm-steps__d { opacity:1; max-height:none; }
 }
 
 /* =====================================================================
-   Healthcare: photo down the right, the offer on the left
+   Healthcare
    ===================================================================== */
-html #main > section.hm-care.hm.hm { overflow:hidden; }
-.hm-care .hm-media { position:absolute; inset:0 0 0 auto; width:48%; z-index:0; }
-.hm-care .hm-media img { object-position:50% 40%; }
-.hm-care .hm-media::after { content:""; position:absolute; inset:0;
-  background: linear-gradient(270deg, rgba(18,10,28,0) 50%, rgba(18,10,28,1) 100%),
-              linear-gradient(200deg, rgba(20,120,110,0.25), rgba(18,10,28,0.35)); }
-.hm-care__inner { position:relative; z-index:2; width:var(--wrap); margin-inline:auto;
-  min-height: 92svh; display:flex; align-items:center; padding-block: clamp(5rem,9vw,9rem); }
-.hm-care__body { max-width: 40rem; }
-.hm-care__body h2 { font-size: var(--h-section); max-width: 15ch; margin-top:1.2rem; }
-.hm-care__body h2 em { color: var(--hm-violet-300); }
-.hm-care__list { margin-top:1.8rem; display:flex; flex-wrap:wrap; gap:.6rem 1.6rem; color:var(--hm-tx-inv-soft);
-  font-size:var(--step-0); list-style:none; padding:0; }
-.hm-care__list li { position:relative; padding-left:1.1rem; }
-.hm-care__list li::before { content:""; position:absolute; left:0; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--hm-violet-300); }
-.hm-care__cta { margin-top: 2.4rem; }
-.hm-care__route { margin-top: 1.4rem; font-size: var(--step--1); color: var(--hm-tx-inv-soft); max-width: 46ch; }
-.hm-care__route-link { display:inline-flex; align-items:center; gap:.4em; color: var(--hm-tx-inv);
-  border-bottom: 1px solid var(--hm-line-inv-strong); padding-bottom: 1px;
-  transition: border-color var(--dur-fast) ease, gap var(--dur-fast) var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .hm-care__route-link:hover { border-color: currentColor; gap:.65em; } }
-
+html #main > section.hm-care.hm.hm {
+  overflow:hidden; scroll-margin-top:70px; background:#fff; color:#141414;
+}
+.hm-care__spread {container-type:inline-size;background:#fff}
+.hm-care__cover {
+  position:relative; isolation:isolate; overflow:hidden; height:60cqw; background:#fff;
+  text-align:center; padding-top:4.5cqw;
+}
+.hm-care__cover img {
+  position:absolute; z-index:-1; width:100%; left:0; top:-5cqw; height:auto;
+  filter:grayscale(1) contrast(1.06);pointer-events:none;
+}
+.hm-care__cover p {
+  margin:0 0 1.4cqw; color:#505050;
+  font:500 clamp(12px,1.05cqw,22px)/1.25 var(--f-text);letter-spacing:.2em;text-transform:uppercase;
+}
+#main .hm-care__cover h2 {
+  margin:0; font:370 13.2cqw/.94 var(--f-display);letter-spacing:-.04em;
+  color:#141414;text-wrap:initial;
+}
+.hm-care__cover h2 span {display:block;white-space:nowrap}
+.hm-care__cover h2 span+span {
+  margin-top:1.6cqw;font-size:6.6cqw;letter-spacing:-.032em;
+}
+#main .hm-care__cover #care-title em {
+  display:inline-block; color:#141414; font:italic 360 1.1em/1 var(--f-display);
+}
+.hm-care__body {
+  width:90%;margin:auto;display:grid;grid-template-columns:1.24fr 1fr 1fr;
+  gap:4cqw;align-items:start;padding:1cqw 0 6cqw;
+}
+.hm-care__lead {margin:0;max-width:32ch;text-wrap:pretty;font:350 clamp(23px,2.1cqw,48px)/1.2 var(--f-display);letter-spacing:-.022em;color:#141414}
+.hm-care__list {list-style:none;padding:0;margin:0;display:grid;gap:clamp(7px,.56cqw,14px)}
+.hm-care__list li {display:flex;align-items:baseline;gap:.75em;color:#141414;font:400 clamp(15px,1.17cqw,27px)/1.32 var(--f-text)}
+.hm-care__list li span {font:italic 350 1.27em/1.1 var(--f-display);min-width:1.28em;color:#505050;font-variant-numeric:lining-nums}
+.hm-care__list li span::before {content:"0"}
+.hm-care__cta,.hm-care__route-link {display:inline-flex;align-items:center;gap:.65em;min-height:44px}
+.hm-care__cta {padding:.95em 1.2em;min-height:52px;background:#141414;color:#fff;font:500 clamp(15px,1.13cqw,25px)/1.2 var(--f-text);border-radius:var(--radius)}
+.hm-care__cta svg,.hm-care__route-link svg {width:1.15em;height:1.15em;flex:none}
+.hm-care__cta:hover {background:#505050}
+.hm-care__route {margin:1.2em 0 0;text-wrap:pretty;max-width:40ch;color:#505050;font:400 clamp(14px,1cqw,22px)/1.5 var(--f-text)}
+.hm-care__route-link {display:flex;width:fit-content;color:#141414;white-space:nowrap;font-weight:500}
+.hm-care__route-link:hover {color:#505050}
+@media(prefers-reduced-motion:no-preference){
+  .hm-care__cover.is-in h2 em {animation:care-release 1.35s cubic-bezier(.22,1,.36,1) .18s both}
+  @keyframes care-release {from{opacity:0;transform:translateY(.4em);}}
+  .hm-care__cta svg,.hm-care__route-link svg {transition:transform .26s ease}
+  .hm-care__cta:hover svg,.hm-care__route-link:hover svg {transform:translateX(4px)}
+}
+@media(max-width:1000px){
+  .hm-care__body {grid-template-columns:1fr 1fr;gap:3cqw 6cqw;padding:4cqw 0 8cqw}
+  .hm-care__lead {grid-column:1/-1;max-width:42ch;font-size:3.4cqw}
+}
+@media(max-width:640px){
+  .hm-care__cover {height:86cqw;padding-top:9cqw}
+  .hm-care__cover img {width:119%;max-width:none;left:-9.5%;top:8cqw}
+  .hm-care__cover p {margin-bottom:4cqw}
+  #main .hm-care__cover h2 {font-size:18cqw}
+  .hm-care__cover h2 span+span {margin-top:3.4cqw;font-size:8.9cqw}
+  .hm-care__body {display:block;width:88%;padding:5cqw 0 50px}
+  .hm-care__lead {font-size:clamp(23px,5.2cqw,33px)}
+  .hm-care__list {margin:1.5rem 0;gap:10px}
+  .hm-care__list li {font-size:17px}
+  .hm-care__cta {font-size:16px}
+}
 /* =====================================================================
    Final call to action
    ===================================================================== */
@@ -482,10 +525,7 @@ html #main > section.hm-final.hm.hm { text-align:center; overflow:hidden; }
   .hm-why .hm-media { position:relative; width:100%; height: 62vh; }
   .hm-why .hm-media::after { background: linear-gradient(0deg, rgba(12,7,20,.7), rgba(12,7,20,.1)); }
   .hm-why__body { grid-column:1; }
-  .hm-care .hm-media { position:relative; width:100%; height:56vh; }
-  .hm-care .hm-media::after { background: linear-gradient(0deg, rgba(18,10,28,.65), rgba(18,10,28,.15)),
-                        linear-gradient(200deg, rgba(20,120,110,0.22), rgba(18,10,28,0.3)); }
-  .hm-care__inner { min-height:auto; }
+
 }
 /* Phones: every link and control is at least 44px tall to tap */
 @media (max-width: 900px) {

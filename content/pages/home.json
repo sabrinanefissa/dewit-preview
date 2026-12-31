@@ -375,7 +375,7 @@
       "id": "about",
       "enabled": true,
       "portrait": {
-        "src": "assets/img/headshot-formal-860.webp",
+        "src": "assets/img/studio-1365.webp",
         "sizes": "(max-width:1024px) 100vw, 46vw",
         "alt": "Portrait of Dr. Stephen de Wit"
       },
@@ -439,7 +439,7 @@
           "accent": "violet",
           "href": "healthcare/",
           "image": {
-            "src": "assets/img/keynote-1280.webp",
+            "src": "assets/img/bk-room-1360.webp",
             "sizes": "(max-width: 768px) 84vw, 70vw",
             "position": "50% 45%"
           }
@@ -470,9 +470,9 @@
           "title": "A planning call.",
           "text": "Stephen learns the culture, the pressure points and what has to be true when he walks off stage.",
           "image": {
-            "src": "assets/img/hc-listen-2560.webp",
+            "src": "assets/img/planning-desk-1536.webp",
             "sizes": "100vw",
-            "position": "79% 42%"
+            "position": "50% 42%"
           }
         },
         {
@@ -514,9 +514,9 @@
       "id": "healthcare",
       "enabled": true,
       "image": {
-        "src": "assets/img/results-860.webp",
-        "sizes": "(max-width:1024px) 100vw, 48vw",
-        "alt": "An engaged audience during Stephen's talk"
+        "src": "assets/img/care-hands-1536.webp",
+        "sizes": "100vw",
+        "alt": "Two open hands with a small gap between their fingertips"
       },
       "heading": "Care deeply, without *carrying it all*.",
       "lead": "For hospitals, long-term care, and the caregivers who hold emotionally demanding work together.",
