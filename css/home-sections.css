@@ -497,3 +497,14 @@ html #main > section.hm-final.hm.hm { text-align:center; overflow:hidden; }
   .hm-media img.hm-clip, .hm-media img.hm-clip.is-armed { clip-path: none; transition: none; }
   .hm-media img.hm-focus, .hm-media img.hm-focus.is-armed { filter: var(--hm-img-filter); transition: none; }
 }
+
+/* Keep the portrait subjects on the open side of the booking copy. */
+@media(min-width:768px){
+  .hm-steps__media .hm-steps__still:is(:nth-child(1),:nth-child(3)) {
+    inset:0 0 0 auto; width:65%;
+  }
+  .hm-steps__grade {
+    background:linear-gradient(90deg,#100a19 35%,rgba(16,10,25,.72) 46%,transparent 73%),
+               linear-gradient(0deg,rgba(14,8,22,.72),transparent 52%);
+  }
+}

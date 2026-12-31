@@ -461,27 +461,27 @@
           "title": "Reach out.",
           "text": "Tell us the date, the room and what your people are facing.",
           "image": {
-            "src": "assets/img/home-step-reach-1365.webp",
+            "src": "assets/img/contact-1280.webp",
             "sizes": "100vw",
-            "position": "50% 30%"
+            "position": "50% 32%"
           }
         },
         {
           "title": "A planning call.",
           "text": "Stephen learns the culture, the pressure points and what has to be true when he walks off stage.",
           "image": {
-            "src": "assets/img/home-step-call-1536.webp",
+            "src": "assets/img/hc-listen-2560.webp",
             "sizes": "100vw",
-            "position": "62% 40%"
+            "position": "79% 42%"
           }
         },
         {
           "title": "The talk is shaped to the room.",
           "text": "Same core ideas, tuned to your industry and your people.",
           "image": {
-            "src": "assets/img/home-step-shaped-1536.webp",
+            "src": "assets/img/kn-talk-multiplier-portrait-1536.webp",
             "sizes": "100vw",
-            "position": "40% 45%"
+            "position": "40% 47%"
           }
         },
         {

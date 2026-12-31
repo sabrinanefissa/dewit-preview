@@ -117,10 +117,14 @@
       if (p < 1) requestAnimationFrame(step); else el.textContent = txt;
     })(t0);
   }
-  if (hero) requestAnimationFrame(function () {
+  function revealPortrait() {
     hero.classList.add("is-in");
     hero.querySelectorAll(".ab-portrait__n").forEach(count);
-  });
+  }
+  if (hero) {
+    if (root.classList.contains("has-cover")) window.addEventListener("coverdone",revealPortrait,{once:true});
+    else requestAnimationFrame(revealPortrait);
+  }
 
   /* anything marked to open as it is reached: photos wipe open, headings
      drop their letters into place */
