@@ -1,0 +1,15 @@
+<div class="cover" id="cover" aria-hidden="true">
+  <svg class="cover__svg" id="cover-svg" width="100%" height="100%">
+    <defs>
+
+      <mask id="cover-m" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+        <rect width="100%" height="100%" fill="#fff"/>
+        <text class="cover__word" x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="#000">{{ site.brand if slug == 'home' else slug | capitalize }}</text>
+      </mask>
+    </defs>
+    <g mask="url(#cover-m)">
+      <rect width="100%" height="100%" fill="#140E18"/>
+
+    </g>
+  </svg>
+</div>

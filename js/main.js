@@ -802,6 +802,9 @@ var UI = (function () {
   function constellation(host, canvas, opts) {
     opts = opts || {};
     var fixed = !!opts.fixed;
+    var violetField = host.hasAttribute("data-violet-field");
+    var haloRGB = violetField ? "169,133,230" : "232,187,104";
+    var linkRGB = violetField ? "227,214,230" : "244,222,180";
     var ctx = canvas.getContext("2d");
     canvas.style.pointerEvents = "none";
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -820,7 +823,7 @@ var UI = (function () {
       var R = 28; halo.width = halo.height = R * 2 * dpr;
       var h = halo.getContext("2d"); h.scale(dpr, dpr);
       var g = h.createRadialGradient(R, R, 0, R, R, R);
-      g.addColorStop(0, "rgba(232,187,104,.18)"); g.addColorStop(1, "rgba(232,187,104,0)");
+      g.addColorStop(0, "rgba(" + haloRGB + ",.18)"); g.addColorStop(1, "rgba(" + haloRGB + ",0)");
       h.fillStyle = g; h.fillRect(0, 0, R * 2, R * 2);
     })();
     /* the hotspots' bloom: a bright core in a wide soft light (lilac; deeper for pillars) */
@@ -836,8 +839,8 @@ var UI = (function () {
       return b;
     }
     /* warm champagne, all of them; the pillars a touch deeper */
-    var bloomL = bloomOf("255,250,238", "246,224,178", "214,168,88");
-    var bloomG = bloomOf("255,246,226", "240,206,140", "201,146,56");
+    var bloomL = violetField ? bloomOf("245,239,255","227,214,230","169,133,230") : bloomOf("255,250,238", "246,224,178", "214,168,88");
+    var bloomG = violetField ? bloomOf("227,214,230","169,133,230","124,77,224") : bloomOf("255,246,226", "240,206,140", "201,146,56");
 
     function count() {
       if (!fixed) return Math.max(26, Math.min(46, Math.round(W / 46)));
@@ -975,7 +978,7 @@ var UI = (function () {
       /* the stars joined by a finger, and the line still being drawn */
       if (bonds.length || (chain && chain.length)) {
         ctx.lineWidth = 1.3 * iz;
-        ctx.strokeStyle = "rgba(244,222,180,.8)";
+        ctx.strokeStyle = "rgba(" + linkRGB + ",.8)";
         for (k = 0; k < bonds.length; k++) {
           var ba = bonds[k].a, bb = bonds[k].b;
           if (ba >= n || bb >= n) continue;
@@ -983,7 +986,7 @@ var UI = (function () {
         }
         if (chain && chain.length && drag) {
           var la = chain[chain.length - 1];
-          ctx.strokeStyle = "rgba(244,222,180,.5)";
+          ctx.strokeStyle = "rgba(" + linkRGB + ",.5)";
           ctx.beginPath(); ctx.moveTo(X[la], Y[la]); ctx.lineTo(drag.x, drag.y); ctx.stroke();
         }
       }
@@ -1025,7 +1028,7 @@ var UI = (function () {
         ctx.globalAlpha = 1;
         ctx.globalCompositeOperation = "source-over";
         ctx.globalAlpha = 0.35 + 0.65 * Math.min(1, g * 1.4);
-        ctx.fillStyle = s.pillar ? "#F3D08A" : "#FBEBC8";
+        ctx.fillStyle = violetField ? "#E3D6E6" : s.pillar ? "#F3D08A" : "#FBEBC8";
         ctx.beginPath(); ctx.arc(x, y, (s.pillar ? 4 : 3.2) * iz, 0, 6.2832); ctx.fill();
         ctx.globalAlpha = 1;
       }
@@ -1033,7 +1036,7 @@ var UI = (function () {
       if (a > 0) {
         ctx.globalAlpha = a;
         ctx.drawImage(halo, px - 28 * iz, py - 28 * iz, 56 * iz, 56 * iz);
-        ctx.fillStyle = "#E8BB68";
+        ctx.fillStyle = violetField ? "#E3D6E6" : "#E8BB68";
         ctx.beginPath(); ctx.arc(px, py, 3.5 * iz, 0, 6.2832); ctx.fill();
         ctx.globalAlpha = 1;
       }

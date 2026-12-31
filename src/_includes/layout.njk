@@ -108,23 +108,20 @@ document.addEventListener('DOMContentLoaded', function () { setTimeout(function 
 {"@type":"ListItem","position":2,"name":{{ slug | crumbName(site, page.title) | dump | safe }},"item":{{ page.canonical | dump | safe }}}]}
 </script>
 {%- endif %}
+{% if slug == 'home' %}<link rel="stylesheet" href="css/home-editorial.css?v={{ 'css/home-editorial.css' | stamp }}">{% endif %}
+<link rel="stylesheet" href="{{ 'css/page-cover.css' | root(r) }}?v={{ 'css/page-cover.css' | stamp }}">
+<script src="{{ 'js/page-cover.js' | root(r) }}?v={{ 'js/page-cover.js' | stamp }}" data-section="{{ slug | capitalize }}"{% if slug == 'home' %} data-intro-version="cutout5"{% endif %}></script>
 </head>
 <body data-fill="{{ site.ui.fillHeadings or 'phone' }}"{% if site.ui.fillStart %} data-fill-start="{{ site.ui.fillStart }}"{% endif %}{% if site.ui.fillEnd %} data-fill-end="{{ site.ui.fillEnd }}"{% endif %}{% if site.ui.fillStagger %} style="--fill-stagger:{{ site.ui.fillStagger }}"{% endif %}>
+{% include "page-cover.njk" %}
 <script type="application/json" id="ui">{{ site.ui | dump | safe }}</script>
 <a class="skip" href="#main">{{ site.ui.skip }}</a>
 
-{%- if page.loader %}
-{# {{ page.comments.loader | safe }} (this page only; a CSS failsafe in main.css hides it after 3s if the script never does) #}
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="loader__name"><span>{{ site.brand }}</span></div>
-  <div class="loader__bar" id="loaderBar"></div>
-</div>
-{%- endif %}
 <div class="grain" aria-hidden="true"></div>
 
 {# {{ page.comments.nav | safe }} #}
 {# phones: the brand large under the nav, moving into the nav as the hero scrolls (js module 13) #}
-<span class="hero__name" aria-hidden="true">{{ site.brand }}</span>
+{% if slug != 'home' %}<span class="hero__name" aria-hidden="true">{{ site.brand }}</span>{% endif %}
 {%- set firstType = (page.blocks | first).type if page.blocks else "" %}
 <header class="nav" id="nav" data-scheme="{{ 'dark' if firstType == 'hero' or firstType == 'reelHero' else 'light' }}">
   {%- set bl = site.brandLink | navlink(slug, r) %}
@@ -165,7 +162,11 @@ document.addEventListener('DOMContentLoaded', function () { setTimeout(function 
   </div>
 {%- endif %}
 {% for b in page.blocks %}{% if b.enabled !== false and b.type != "close" %}{% set block = b %}
+{% if slug == 'home' and b.type in ['hero','hm-stats','hm-orgband','hm-thread','hm-truth'] %}
+{% include "blocks/editorial-" + b.type + ".njk" %}
+{% else %}
 {% include "blocks/" + b.type + ".njk" %}
+{% endif %}
 {% endif %}{% endfor %}
 {%- if page.comments.mainEnd %}
   {# {{ page.comments.mainEnd | safe }} #}
@@ -219,8 +220,10 @@ document.addEventListener('DOMContentLoaded', function () { setTimeout(function 
 </div>
 
 {% endif -%}
+{% if slug == 'home' %}<script src="js/home-editorial.js?v={{ 'js/home-editorial.js' | stamp }}" defer></script>{% endif %}
 {% for s in page.scripts %}<script src="{{ s | root(r) }}?v={{ s | stamp }}" defer></script>
 {% endfor %}<script src="{{ site.head.script | root(r) }}?v={{ site.head.script | stamp }}" defer></script>
 <script src="{{ 'js/phone.js' | root(r) }}?v={{ 'js/phone.js' | stamp }}" defer></script>
+{% if slug == 'home' %}<script src="js/encounters.js?v={{ 'js/encounters.js' | stamp }}" defer></script>{% endif %}
 </body>
 </html>

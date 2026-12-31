@@ -1,0 +1,60 @@
+  <section class="home-opening" id="speaking" data-gradient-under aria-label="Speaking">
+    <div id="results" aria-hidden="true"></div>
+    <div class="home-opening__stage">
+      <div class="home-film">
+        <picture>
+          <source media="(max-width: 768px) and (orientation: portrait)" srcset="assets/img/hero-portrait-2048.webp">
+          <img src="assets/img/hero-1280.webp" srcset="assets/img/hero-520.webp 520w, assets/img/hero-860.webp 860w, assets/img/hero-1280.webp 1280w, assets/img/hero-1365.webp 1365w" sizes="100vw" alt="Dr. Stephen de Wit speaking on stage" fetchpriority="high">
+        </picture>
+        <video class="home-film__video" muted loop playsinline preload="none" aria-hidden="true"
+               data-webm="assets/video/hero-loop-1080.webm"
+               data-mp4="assets/video/hero-loop-1080.mp4"
+               data-small="keynotes/video/hero-phone.mp4"></video>
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+          <defs><filter id="film-shadows" color-interpolation-filters="sRGB">
+            <feComponentTransfer>
+              <feFuncR type="gamma" amplitude=".86" exponent=".62" offset=".115"/>
+              <feFuncG type="gamma" amplitude=".86" exponent=".62" offset=".115"/>
+              <feFuncB type="gamma" amplitude=".86" exponent=".62" offset=".115"/>
+            </feComponentTransfer>
+          </filter></defs>
+        </svg>
+        <canvas class="number-window" aria-hidden="true"></canvas><span aria-hidden="true" class="window-caption">leaders in the room.</span>
+        <div class="film-controls" role="group" aria-label="Background video controls" hidden>
+          <button class="home-film__toggle" type="button" aria-label="Pause background video">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="home-film__pause" d="M8 5v14M16 5v14" stroke-width="3"/>
+              <path class="home-film__play" d="M6 4L19 12L6 20Z" fill="currentColor"/>
+            </svg>
+          </button>
+          <button class="film-sound" type="button" aria-label="Play with sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/>
+              <path class="sound-off" d="M16 10L21 15M21 10L16 15"/>
+              <path class="sound-on" d="M16 8Q20 12 16 16 M19 5Q25 12 19 19"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="home-cover">
+        <p class="home-cover__name">Dr. Stephen de Wit</p>
+        <h1 aria-label="Connection changes everything."><span class="home-cover__word" aria-hidden="true"><span>Connection</span></span> <span class="home-cover__word" aria-hidden="true" style="--order:1"><em>changes</em></span> <span class="home-cover__word" aria-hidden="true" style="--order:2"><span>everything.</span></span></h1>
+        <div class="home-cover__details">
+          <p>Keynotes and workshops on human connection and relational intelligence for leaders, executive teams, conferences, associations and healthcare organizations.</p>
+          <div class="home-cover__actions">
+            <a class="hm-btn" href="book/">Book Stephen</a>
+            <a class="home-cover__reel" href="assets/video/reel-720.mp4" data-video="assets/video/reel-720.mp4" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch Stephen speak</a>
+          </div>
+        </div>
+      </div>
+      <section class="home-proof" aria-labelledby="numbers-h">
+        <div class="proof-audience" aria-hidden="true"></div>
+        <h2 id="numbers-h">The results are <em>human.</em></h2>
+        <ul class="home-proof__numbers">
+          <li class="home-proof__lead"><strong>7,000<span>+</span></strong><span>leaders in the room.</span></li>
+          <li><strong>170</strong><span>keynotes delivered.</span></li>
+          <li><strong>20<span>+</span></strong><span>years learning how people connect.</span></li>
+        </ul>
+      </section>
+    </div>
+  </section>

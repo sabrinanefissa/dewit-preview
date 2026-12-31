@@ -13,8 +13,25 @@
 <link rel="preload" as="image" href="../assets/img/keynote-portrait-1281.webp" imagesrcset="../assets/img/keynote-portrait-1281.webp 591w, img/keynote-portrait-2562.webp 1182w" imagesizes="100vw" media="(max-width: 767px)">
 <link rel="stylesheet" href="mock.css">
 <script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../css/page-cover.css?v=cutout5">
+<script src="../js/page-cover.js?v=cutout5" data-section="Speaking"></script>
 </head>
 <body>
+<div class="cover" id="cover" aria-hidden="true">
+  <svg class="cover__svg" id="cover-svg" width="100%" height="100%">
+    <defs>
+
+      <mask id="cover-m" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+        <rect width="100%" height="100%" fill="#fff"/>
+        <text class="cover__word" x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="#000">Speaking</text>
+      </mask>
+    </defs>
+    <g mask="url(#cover-m)">
+      <rect width="100%" height="100%" fill="#140E18"/>
+
+    </g>
+  </svg>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr" id="hdr">
   <a class="brand" href="../">Dr. Stephen de Wit</a>

@@ -62,190 +62,111 @@
     nums.forEach(function (el) { so.observe(el); });
   })();
 
-  /* ---- What people say: the strike draws, the line underneath rises.
-     One trigger per row, one way; hover, focus and press replay it. */
-  (function () {
-    var rows = [].slice.call(document.querySelectorAll(".hm-trow"));
-    if (!rows.length) return;
-    function show(r) { r.classList.add("is-revealed"); }
-    function replay(r) {
-      if (reduce) { show(r); return; }
-      r.classList.remove("is-revealed");
-      void r.offsetWidth;
-      show(r);
-    }
-    if (reduce || !hasIO) {
-      rows.forEach(show);
-    } else {
-      var io = new IntersectionObserver(function (entries, obs) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          show(e.target); obs.unobserve(e.target);
-        });
-      }, { threshold: 0.45 });
-      rows.forEach(function (r) { io.observe(r); });
-    }
-    rows.forEach(function (r) {
-      r.addEventListener("pointerenter", function (e) {
-        if (e.pointerType === "touch") return;
-        replay(r);
-      });
-      r.addEventListener("focus", function () { replay(r); });
-      r.addEventListener("click", function () {
-        var on = r.getAttribute("aria-pressed") !== "true";
-        r.setAttribute("aria-pressed", on ? "true" : "false");
-        replay(r);
-      });
+  /* Each meaning comes into focus below its spoken phrase. */
+  const story=document.getElementById('carrying');
+  if(story && !reduce && hasIO){
+    const seen=new IntersectionObserver((entries,observer)=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue;
+        entry.target.classList.add('is-seen');
+        observer.unobserve(entry.target);
+      }
+    },{threshold:.28});
+    story.querySelectorAll('.spoken-pair').forEach((el,i)=>{
+      el.style.setProperty('--delay',(matchMedia('(max-width:620px)').matches?210:200+i*145)+'ms');
+      seen.observe(el);
     });
-  })();
+    let queued=false;
+    function focusPhoto(){
+      queued=false;
+      const r=story.getBoundingClientRect();
+      if(r.bottom<0 || r.top>innerHeight)return;
+      story.style.setProperty('--distance',Math.min(1,Math.max(0,r.top/innerHeight)).toFixed(3));
+    }
+    function queuePhoto(){if(!queued){queued=true;requestAnimationFrame(focusPhoto)}}
+    addEventListener('scroll',queuePhoto,{passive:true});
+    addEventListener('resize',queuePhoto);
+    focusPhoto();
+  }
+
 })();
 
-/* ===== The through-line: one dot, carried by the scroll ===== */
-(function () {
-  "use strict";
-  var settle = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  [].slice.call(document.querySelectorAll("section.hm-thread")).forEach(function (sec) {
-    var inner    = sec.querySelector(".hm-thread__inner");
-    var svg      = sec.querySelector(".hm-thread__svg");
-    var guide    = sec.querySelector(".hm-thread__guide");
-    var drawn    = sec.querySelector(".hm-thread__drawn");
-    var pulse    = sec.querySelector(".hm-thread__pulse");
-    var rail     = sec.querySelector(".hm-thread__rail");
-    var railFill = rail ? rail.querySelector("b") : null;
-    var stations = [].slice.call(sec.querySelectorAll(".hm-station"));
-    var dots     = stations.map(function (s) { return s.querySelector(".hm-station__dot"); });
-    var stills   = stations.map(function (s) { return s.querySelector(".hm-station__still"); });
-    var bgs      = [].slice.call(sec.querySelectorAll(".hm-thread__bg img"));
-    if (!inner || !svg || !guide || !drawn || !stations.length) return;
-
-    var mq = window.matchMedia("(max-width: 720px)");
-    var CURSOR = 0.62;            /* the dot rides this fraction of the viewport */
-    var len = 0, ticking = false, active = -1;
-
-    /* the path runs through the measured dot centres, entering at the top
-       of the wrap and leaving at the bottom of the section */
-    function build() {
-      var r = sec.getBoundingClientRect();
-      var w = Math.round(r.width), h = Math.round(r.height);
-      if (!w || !h) return;
-      svg.setAttribute("viewBox", "0 0 " + w + " " + h);
-      var ir = inner.getBoundingClientRect();
-      var cx = ir.left - r.left + ir.width / 2;
-      var pts = dots.map(function (d) {
-        var b = d.getBoundingClientRect();
-        return { x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height / 2 };
-      });
-      pts.unshift({ x: cx, y: 0 });
-      pts.push({ x: cx, y: h });
-      var d = "M " + pts[0].x.toFixed(2) + " " + pts[0].y.toFixed(2);
-      for (var i = 1; i < pts.length; i++) {
-        var a = pts[i - 1], b = pts[i], dy = (b.y - a.y) * 0.5;
-        d += " C " + a.x.toFixed(2) + " " + (a.y + dy).toFixed(2) +
-             " " + b.x.toFixed(2) + " " + (b.y - dy).toFixed(2) +
-             " " + b.x.toFixed(2) + " " + b.y.toFixed(2);
-      }
-      guide.setAttribute("d", d);
-      drawn.setAttribute("d", d);
-      len = drawn.getTotalLength();
-      drawn.style.strokeDasharray = len.toFixed(2);
-      apply();
-    }
-
-    /* the control points are vertical, so y only increases along the path:
-       a binary search finds the length that sits at a given y */
-    function lengthAtY(yT) {
-      var lo = 0, hi = len, mid;
-      for (var i = 0; i < 22; i++) {
-        mid = (lo + hi) / 2;
-        if (drawn.getPointAtLength(mid).y < yT) lo = mid; else hi = mid;
-      }
-      return (lo + hi) / 2;
-    }
-
-    /* one station carries the ground; the passed ones stay lit */
-    function setActive(i) {
-      if (i === active) return;
-      active = i;
-      for (var k = 0; k < stations.length; k++) stations[k].classList.toggle("is-active", k === i);
-      for (var j = 0; j < bgs.length; j++) bgs[j].classList.toggle("is-on", j === i);
-    }
-    function light(yT, top) {
-      var last = -1;
-      for (var i = 0; i < stations.length; i++) {
-        var b = dots[i].getBoundingClientRect();
-        if (b.top + b.height / 2 - top <= yT) { stations[i].classList.add("is-lit"); last = i; }
-      }
-      setActive(last < 0 ? 0 : last);
-    }
-    function parallax() {
-      if (settle) return;
-      var vh = window.innerHeight;
-      for (var i = 0; i < stills.length; i++) {
-        var b = stills[i].getBoundingClientRect();
-        var t = (b.top + b.height / 2) / vh;
-        var y = Math.max(-10, Math.min(10, (0.5 - t) * 20));
-        stills[i].style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
-      }
-    }
-
-    /* the dot sits on the cursor line and the line is drawn to it */
-    function apply() {
-      var r = sec.getBoundingClientRect();
-      var h = r.height;
-      if (!h) return;
-      if (settle) {
-        if (len) drawn.style.strokeDashoffset = "0";
-        if (railFill) railFill.style.height = "100%";
-        for (var i = 0; i < stations.length; i++) stations[i].classList.add("is-lit");
-        setActive(0);
-        if (pulse) pulse.style.opacity = "0";
-        sec.style.setProperty("--px", "50%");
-        sec.style.setProperty("--py", (h / 2).toFixed(1) + "px");
-        return;
-      }
-      var raw = window.innerHeight * CURSOR - r.top;
-      var yT  = Math.min(h, Math.max(0, raw));
-      var px, py;
-      if (mq.matches) {
-        var rr = rail ? rail.getBoundingClientRect() : null;
-        px = rr ? rr.left - r.left + rr.width / 2 : r.width / 2;
-        py = yT;
-        if (railFill) railFill.style.height = yT.toFixed(2) + "px";
-      } else {
-        var s = len ? lengthAtY(yT) : 0;
-        if (len) drawn.style.strokeDashoffset = (len - s).toFixed(2);
-        var p = len ? drawn.getPointAtLength(s) : { x: r.width / 2, y: yT };
-        px = p.x; py = p.y;
-      }
-      if (pulse) {
-        pulse.style.transform = "translate3d(" + px.toFixed(2) + "px," + py.toFixed(2) + "px,0)";
-        pulse.style.opacity = (raw > 0 && raw < h) ? "1" : "0";
-      }
-      sec.style.setProperty("--px", px.toFixed(2) + "px");
-      sec.style.setProperty("--py", py.toFixed(2) + "px");
-      light(yT, r.top);
-    }
-
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () { ticking = false; apply(); parallax(); });
-    }
-    var rebuild = 0;
-    function queueBuild() { clearTimeout(rebuild); rebuild = setTimeout(build, 60); }
-
-    build();
-    apply(); parallax();
-    if (!settle) {
-      window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", function () { queueBuild(); onScroll(); }, { passive: true });
-      if ("ResizeObserver" in window) new ResizeObserver(queueBuild).observe(sec);
-    }
-    window.addEventListener("load", function () { build(); apply(); parallax(); });
-    [].slice.call(sec.querySelectorAll("img")).forEach(function (im) {
-      if (!im.complete) im.addEventListener("load", queueBuild);
-    });
-  });
+/* One continuous path passes through all five numbered stops. */
+(() => {
+ const section=document.querySelector('#thread');
+ if(!section)return;
+ const chapters=Array.from(section.querySelectorAll('.hm-station'));
+ const svg=section.querySelector('svg'),ink=section.querySelector('.hm-thread__drawn');
+ const pulse=section.querySelector('.hm-thread__pulse');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const compact=matchMedia('(max-width:740px)');
+ let height,length,points,frame,dirty=true,visible=true;
+ function measure(rect){
+   const w=rect.width;
+   height=rect.height;
+   svg.setAttribute('viewBox','0 0 '+w+' '+height);
+   points=chapters.map(el=>{
+     const b=el.querySelector('.hm-station__dot').getBoundingClientRect();
+     return {x:b.left+b.width/2-rect.left,y:b.top+b.height/2-rect.top};
+   });
+   const phone=compact.matches;
+   const route=[{x:w*(phone ? .22 : .405),y:0},...points,{x:w*(phone ? .24 : .52),y:height}];
+   const bends=phone?[.02,.135,.025,.129,.025,.14]:[.465,.565,.31,.60,.35,.485];
+   let d='M'+route[0].x+' 0';
+   route.slice(1).forEach((b,i)=>{
+     const a=route[i],dy=b.y-a.y;
+     if(!phone && (i===0 || i===points.length)){
+       d+=' C'+a.x+' '+(a.y+.42*dy)+' '+b.x+' '+(a.y+.50*dy)+' '+b.x+' '+b.y;
+       return;
+     }
+     const x=bends[i]*w;
+     d+=' C'+a.x+' '+(a.y+.33*dy)+' '+x+' '+(a.y+.32*dy)+' '+x+' '+(a.y+.50*dy);
+     d+=' S'+b.x+' '+(a.y+.67*dy)+' '+b.x+' '+b.y;
+   });
+   svg.querySelectorAll('path').forEach(path=>path.setAttribute('d',d));
+   length=ink.getTotalLength();
+   ink.style.strokeDasharray=length;
+   dirty=false;
+   visible=true;
+ }
+ function render(){
+   frame=0;
+   const rect=section.getBoundingClientRect();
+   if(!rect.height)return;
+   if(dirty)measure(rect);
+   if(!visible && (rect.bottom<0 || rect.top>innerHeight))return;
+   visible=rect.bottom>=0 && rect.top<=innerHeight;
+   section.classList.add('is-tracing');
+   const raw=innerHeight*.59-rect.top;
+   const y=reduce.matches?height:Math.min(height,Math.max(0,raw));
+   let lo=0,hi=length;
+   if(y>0 && y<height){
+     for(let i=0;i<16;i++){
+       const mid=(lo+hi)/2;
+       if(ink.getPointAtLength(mid).y<y)lo=mid;
+       else hi=mid;
+     }
+   }
+   const pos=y===height?length:y===0?0:(lo+hi)/2;
+   ink.style.strokeDashoffset=length-pos;
+   const pt=ink.getPointAtLength(pos);
+   pulse.style.transform='translate3d('+pt.x+'px,'+pt.y+'px,0)';
+   pulse.style.opacity=y>0&&y<height&&points.every(p=>Math.abs(p.y-y)>18)?1:0;
+   chapters.forEach((el,i)=>{
+     const delta=points[i].y-y;
+     el.classList.toggle('is-lit',delta<=0);
+     const phase=Math.max(0,Math.min(1,delta/(innerHeight*.65)));
+     el.style.setProperty('--approach',phase.toFixed(4));
+   });
+ }
+ function request(){if(!frame)frame=requestAnimationFrame(render)}
+ function rebuild(){dirty=true;request()}
+ if('ResizeObserver' in window)new ResizeObserver(rebuild).observe(section);
+ window.addEventListener('resize',rebuild,{passive:true});
+ window.addEventListener('scroll',request,{passive:true});
+ reduce.addEventListener('change',rebuild);
+ document.fonts.ready.then(rebuild);
+ rebuild();
 })();
 
 /* ===== What happens when you book: the scene holds, the steps advance ===== */
