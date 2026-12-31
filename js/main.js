@@ -1270,7 +1270,7 @@ var UI = (function () {
 (function () {
   "use strict";
   /* the home hero's push-in (module 10.A) rides the spine too */
-  var page = document.querySelector(".spk-hero, .spk-bio, .spk-formats, .hero[data-zoom]");
+  var page = document.querySelector(".spk-hero, .spk-bio, .spk-formats, .hero[data-zoom], .tstrip");
   if (!page) return;
 
   var root = document.documentElement;

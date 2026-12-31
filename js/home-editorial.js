@@ -140,10 +140,15 @@
     const box=stage.getBoundingClientRect();
     const w=stage.clientWidth,h=stage.clientHeight;
     const target=clamp(-opening.getBoundingClientRect().top/Math.max(1,opening.offsetHeight-h));
-    const dt=Math.min(64,now-previous);
+    // A scroll after idle starts with one frame, not the entire idle interval.
+    const dt=now-previous>48 ? 16.67 : Math.min(32,now-previous);
     previous=now;
     if((!shown && target===1) || box.bottom<=0 || Math.abs(target-shown)<.00035) shown=target;
-    else shown+=(target-shown)*(1-Math.exp(-dt/78));
+    else {
+      const delta=(target-shown)*(1-Math.exp(-dt/78));
+      const limit=dt/650;
+      shown+=Math.min(limit,Math.max(-limit,delta));
+    }
     if(shown!==target)queueDraw();
     const p=shown;
     const clear=smooth(p,.01,.18), aperture=smooth(p,.105,.32);
@@ -252,7 +257,7 @@
     if (frame === undefined) frame = requestAnimationFrame(draw);
   }
 
-  const short=matchMedia("(max-height: 575px)");
+  const short=matchMedia("(max-height: 527px)");
   short.addEventListener("change",syncPreferences);
   function syncPreferences() {
     opening.classList.toggle("is-scroll", !reduced.matches && !short.matches);

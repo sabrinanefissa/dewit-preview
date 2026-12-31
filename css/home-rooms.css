@@ -41,6 +41,18 @@
 .dw-stage nav {width:max-content}
 .dw-stage button svg {height:21px}
 .dw-stage .play svg {height:15px}
-.dw-stories .patterns__cta {background:#271E30;text-align:center;padding:clamp(40px,5vw,84px) 6vw;margin:0;font:400 clamp(32px,4vw,72px)/1.15 Fraunces,Georgia,serif;color:white}
-.dw-stories .patterns__cta-link {display:block;width:fit-content;margin:16px auto 0;color:#D6CCDB;font:400 17px/1.5 Inter,Arial,sans-serif}
-.dw-stories .patterns__cta-link svg {display:inline-block;width:1em;height:1em;vertical-align:middle}
+.dw-stage .patterns__cta {
+  grid-area:2/1; display:flex; flex-wrap:wrap; align-items:baseline;
+  gap:.4em clamp(16px,1.8vw,32px); margin:clamp(22px,2.4vw,42px) 0 0;
+  max-width:none; color:#ece2fa; font:italic 350 clamp(24px,2.15vw,38px)/1.15 Fraunces,Georgia,serif;
+  letter-spacing:-.035em;
+}
+.dw-stage .patterns__cta-link {
+  display:inline-flex; align-items:center; gap:.4em; min-height:44px; color:#d4b6ff;
+  font:500 clamp(15px,1.1vw,19px)/1.35 Inter,Arial,sans-serif; letter-spacing:0;
+}
+.dw-stage .patterns__cta-link svg {width:1.15em;height:1.15em;margin:0;filter:drop-shadow(0 0 6px #ac77ff)}
+.dw-stage .patterns__cta-link:is(:hover,:focus-visible) {color:white;text-shadow:0 0 14px #aa75ee}
+@media(max-width:760px){
+  .dw-stage .patterns__cta{margin-top:12px;gap:0 14px;font-size:clamp(21px,5.6vw,26px)}
+}
