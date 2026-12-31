@@ -199,30 +199,24 @@ collections:
           # ------------------------------------------------------- patterns
           - name: patterns
             label: "How it shows up (patterns)"
-            summary: "Patterns — {{fields.words.0.word}}…"
+            summary: "Seven relationship patterns"
             fields:
-              - { label: Block id, name: id, widget: string, hint: "Anchor for links; must be unique on the page." }
+              - { label: Block id, name: id, widget: string }
               - { label: Show on page, name: enabled, widget: boolean, default: true }
               - { label: Aria label, name: ariaLabel, widget: string }
-              - { label: "How (leading word)", name: how, widget: string, default: How }
-              - { label: "Tail (trailing words)", name: tail, widget: string }
-              - *placement
-              - { label: "Hint (screen-reader, on hold)", name: hint, widget: string }
-              - { label: "Previous-arrow label", name: prevLabel, widget: string }
-              - { label: "Next-arrow label", name: nextLabel, widget: string }
-              - { label: "Home-card label", name: homeLabel, widget: string }
-              - { label: "Work-card label", name: workLabel, widget: string }
-              - label: Words (2–9)
+              - { label: Previous arrow label, name: prevLabel, widget: string }
+              - { label: Next arrow label, name: nextLabel, widget: string }
+              - label: Stories
                 name: words
                 widget: list
-                summary: "{{fields.word}}"
+                min: 7
+                max: 7
+                allow_add: false
+                summary: "{{fields.name}}"
                 fields:
-                  - { label: Word (as it cycles), name: word, widget: string, hint: "Allows a soft hyphen; no other marks." }
-                  - { label: Name (screen-reader), name: name, widget: string }
-                  - { label: At home, name: home, widget: string }
-                  - { label: At work, name: work, widget: string }
-                  - { label: "Home photo (base path, no width or extension)", name: homeImg, widget: string, required: false }
-                  - { label: "Work photo (base path, no width or extension)", name: workImg, widget: string, required: false }
+                  - { label: Pattern, name: name, widget: select, options: [Trust, Avoidance, Fear, Vulnerability, Resentment, Responsibility, Repair] }
+                  - { label: Headline, name: headline, widget: text, hint: "Use a line break and *italics* for emphasis." }
+                  - { label: Caption, name: caption, widget: string }
               - label: Call to action
                 name: cta
                 widget: object

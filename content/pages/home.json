@@ -280,69 +280,44 @@
       "type": "patterns",
       "id": "patterns",
       "enabled": true,
-      "ariaLabel": "The same patterns at home and at work",
-      "how": "How",
-      "tail": "shows up.",
+      "ariaLabel": "Seven patterns in everyday relationships",
       "prevLabel": "Previous pattern",
       "nextLabel": "Next pattern",
-      "homeLabel": "At home",
-      "workLabel": "At work",
       "words": [
         {
-          "word": "Trust",
           "name": "Trust",
-          "home": "Who you call first.",
-          "work": "Who you tell first.",
-          "homeImg": "assets/img/pat-trust-home-1152.webp",
-          "workImg": "assets/img/pat-trust-work-1152.webp"
+          "headline": "Who gets the\n*first call?*",
+          "caption": "You messed up. Who can you tell before you have a fix?"
         },
         {
-          "word": "Avoidance",
           "name": "Avoidance",
-          "home": "The conversation you keep putting off.",
-          "work": "The meeting nobody books.",
-          "homeImg": "assets/img/pat-avoidance-home-1152.webp",
-          "workImg": "assets/img/pat-avoidance-work-1152.webp"
+          "headline": "“Let’s talk\n*tomorrow.”*",
+          "caption": "It’s Thursday. You’ve been saying that since Monday."
         },
         {
-          "word": "Fear",
           "name": "Fear",
-          "home": "Of being too much.",
-          "work": "Of being found out.",
-          "homeImg": "assets/img/pat-fear-home-1152.webp",
-          "workImg": "assets/img/pat-fear-work-1152.webp"
+          "headline": "Your pulse\n*speaks first.*",
+          "caption": "Everyone nods. You see a problem, but your heart is racing."
         },
         {
-          "word": "Vulnera­bility",
           "name": "Vulnerability",
-          "home": "Saying the thing out loud.",
-          "work": "Saying “I don’t know” in the room.",
-          "homeImg": "assets/img/pat-vulnerability-home-1152.webp",
-          "workImg": "assets/img/pat-vulnerability-work-1152.webp"
+          "headline": "“I could use\n*some help.”*",
+          "caption": "Five words. Three drafts. Finally, you hit send."
         },
         {
-          "word": "Resentment",
           "name": "Resentment",
-          "home": "The score nobody admits keeping.",
-          "work": "The credit that went to someone else.",
-          "homeImg": "assets/img/pat-resentment-home-1152.webp",
-          "workImg": "assets/img/pat-resentment-work-1152.webp"
+          "headline": "“It’s fine.\n*I’ll do it.”*",
+          "caption": "You said you weren’t keeping score. That was ten times ago."
         },
         {
-          "word": "Responsi­bility",
           "name": "Responsibility",
-          "home": "Owning your part of the mess.",
-          "work": "Owning the miss before the review does.",
-          "homeImg": "assets/img/pat-responsibility-home-1152.webp",
-          "workImg": "assets/img/pat-responsibility-work-1152.webp"
+          "headline": "“That part\nwas *mine.”*",
+          "caption": "You missed the deadline. You own it before the team takes the blame."
         },
         {
-          "word": "Repair",
           "name": "Repair",
-          "home": "Coming back after the door slams.",
-          "work": "Coming back after the email.",
-          "homeImg": "assets/img/pat-repair-home-1152.webp",
-          "workImg": "assets/img/pat-repair-work-1152.webp"
+          "headline": "“I cut you off.\n*I’m sorry.”*",
+          "caption": "You finish the note you almost threw away. “I want to hear the rest.”"
         }
       ],
       "cta": {
@@ -351,7 +326,7 @@
         "href": "#keynotes"
       },
       "settings": {
-        "background": "mauve"
+        "background": "deep"
       }
     },
     {
