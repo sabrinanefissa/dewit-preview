@@ -133,6 +133,15 @@ html[data-page="about"] #main > :not(.ab-portrait) { position: relative; z-index
 }
 
 /* --------------------------------------------------------------- story */
+/* the story is a cream section: ink text and ink-toned parts, with or without script */
+html[data-page="about"][data-page][data-page] #main > .ab-story {
+  --tx: #241A2A; --tx-soft: #241A2A; --tx-faint: #2A1F31; --tx-dim: rgba(36,26,42,0.26);
+  --line: rgba(36,26,42,0.22); --line-strong: rgba(36,26,42,0.42);
+  --accent: #241A2A; --focus: #241A2A; --accent-2: #241A2A; --dd-page-acc: #241A2A;
+  --tx-inv: #241A2A; --tx-inv-soft: #241A2A; --tx-inv-faint: #2A1F31;
+  --line-inv: rgba(36,26,42,0.22); --line-inv-strong: rgba(36,26,42,0.42);
+  --violet: #241A2A; --violet-300: #241A2A; --violet-400: #241A2A; --violet-500: #241A2A;
+}
 .ab-story { padding-block: clamp(4.5rem, 10vh, 8rem) clamp(5rem, 11vh, 9rem); color: var(--tx); }
 .ab-story__h { width: var(--wrap); margin: 0 auto; }
 .ab-story__h .ab-line { white-space: nowrap; width: max-content; }
