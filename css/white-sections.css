@@ -1,0 +1,11 @@
+/* The original Healthcare hand engraving sits on pure white. */
+html #main :is(#appearances,.ab-creds,.ab-ways,.bk-wall,.bk-steps,.hc-who,.hc-talk,.hc-logos),
+body :is(#trusted,#planners,#statement,#collage),
+#appearances :is(.venue-story,.broadcast-story,.hosts),
+#trusted .wall__row,#planners :is(.dl,.disc.is-open .disc__in,.ptabs),
+.ab-media .ab-media__row,.hc-logos .hc-tiles,.bk-wall .bk-wall__grid,
+html[data-page="about"] #nav[data-scheme="light"]:is(.is-solid,.is-mixed){
+ background:#fff!important;
+}
+#collage .cl__t{background-color:#fff}
+#main .bk-steps .bk-stops__n::before,#main .bk-steps .bk-stops__n::after{display:none}

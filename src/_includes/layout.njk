@@ -113,6 +113,7 @@ document.addEventListener('DOMContentLoaded', function () { setTimeout(function 
 <script src="{{ 'js/page-cover.js' | root(r) }}?v={{ 'js/page-cover.js' | stamp }}" data-section="{{ slug | capitalize }}"{% if slug == 'home' %} data-intro-version="cutout5"{% endif %}></script>
 {% if slug == 'about' %}<link rel="stylesheet" href="{{ 'css/ink.css' | root(r) }}">{% endif %}
 {% if slug == 'about' or slug == 'home' %}<script defer src="{{ 'js/ink-motion.js' | root(r) }}?v={{ 'js/ink-motion.js' | stamp }}"></script>{% endif %}
+<link rel="stylesheet" href="{{ 'css/white-sections.css' | root(r) }}?v={{ 'css/white-sections.css' | stamp }}">
 </head>
 <body data-fill="{{ site.ui.fillHeadings or 'phone' }}"{% if site.ui.fillStart %} data-fill-start="{{ site.ui.fillStart }}"{% endif %}{% if site.ui.fillEnd %} data-fill-end="{{ site.ui.fillEnd }}"{% endif %}{% if site.ui.fillStagger %} style="--fill-stagger:{{ site.ui.fillStagger }}"{% endif %}>
 {% include "page-cover.njk" %}
