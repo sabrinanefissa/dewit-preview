@@ -16,7 +16,7 @@
   const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const wide = matchMedia("(min-width: 900px) and (min-height: 641px)");
-  let beyondFilm=false;
+  const filmFrame=film.querySelector(".film-frame");
   let userPaused = false;
   let filmVisible = true;
   let frame;
@@ -32,7 +32,7 @@
   }
 
   function playFilm() {
-    if (reduced.matches || userPaused || beyondFilm || !filmVisible) return;
+    if (reduced.matches || userPaused || !filmVisible) return;
     if (!video.hasAttribute("src")) {
       const small = matchMedia("(max-width: 767px)").matches;
       const webm = video.canPlayType('video/webm; codecs="vp9"');
@@ -99,8 +99,8 @@
     const row=useActions?details:nameLine;
     const center=row.getBoundingClientRect().top+row.offsetHeight/2-film.getBoundingClientRect().top;
     const end=cover.inert;
-    controls.style.setProperty("--controls-y",(end?film.clientHeight-(wide.matches?42:100):Math.min(film.clientHeight-24,center))+"px");
-    controls.style.setProperty("--controls-x",(end?14:Math.max(0,nameLine.offsetLeft-11-(stage.clientWidth-film.clientWidth)/2))+"px");
+    controls.style.setProperty("--controls-y",(end?filmFrame.offsetTop+filmFrame.offsetHeight-Math.min(38,filmFrame.offsetHeight*.2):Math.min(film.clientHeight-24,center))+"px");
+    controls.style.setProperty("--controls-x",(end?Math.min(14,filmFrame.offsetWidth*.04):Math.max(0,nameLine.offsetLeft-11-(stage.clientWidth-film.clientWidth)/2))+"px");
   }
   new ResizeObserver(align).observe(cover);
   document.fonts.ready.then(align);
@@ -112,7 +112,7 @@
       filmVisible = entry.isIntersecting;
       if (filmVisible) playFilm();
       else {video.pause();video.muted=true;updateButtons();}
-    }).observe(film);
+    }).observe(filmFrame);
   } else {
     playFilm();
   }
@@ -152,7 +152,7 @@
     if(shown!==target)queueDraw();
     const p=shown;
     const clear=smooth(p,.01,.18), aperture=smooth(p,.105,.32);
-    const settle=smooth(p,.455,.665), scene=smooth(p,.56,.75);
+    const settle=smooth(p,.455,.63), scene=smooth(p,.455,.705);
     const set=(key,value)=>stage.style.setProperty('--'+key,value);
     set('cover-opacity',1-clear);
     set('recede',1-.16*clear);
@@ -175,14 +175,9 @@
     set('scene',scene);
     set('talks',smooth(p,.7,.81));
     set('years',smooth(p,.755,.86));
-    set('control-alpha',1-smooth(p,.48,.61));
+    set('control-alpha',1-smooth(p,.44,.51)+smooth(p,.665,.75));
     cover.inert=p>=.18 && !cover.contains(document.activeElement);
-    controls.inert=p>=.61;
-    if(beyondFilm!==(p>=.69)){
-      beyondFilm=p>=.69;
-      if(beyondFilm){video.pause();video.muted=true;updateButtons();}
-      else playFilm();
-    }
+    controls.inert=p>=.51 && p<.665;
     align();
     const dpr=Math.min(devicePixelRatio||1,2);
     const id=[w,h,dpr,p,document.fonts.status].join(':');
@@ -217,7 +212,7 @@
     const plum=ctx.createLinearGradient(0,0,0,h);
     plum.addColorStop(0,'#120a1c');plum.addColorStop(.45,'#1a1026');plum.addColorStop(1,'#251630');
     ctx.save();
-    ctx.fillStyle=plum;ctx.globalAlpha=aperture;ctx.fillRect(0,0,w,h);
+    ctx.fillStyle=plum;ctx.globalAlpha=aperture*(1-smooth(p,.515,.68));ctx.fillRect(0,0,w,h);
     ctx.translate(x,y);ctx.scale(scale,sy);
     const left=m.actualBoundingBoxLeft-mw/2;
     const baseline=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
@@ -235,17 +230,18 @@
     ctx.strokeText('+',plus.actualBoundingBoxLeft,py);
     ctx.fillText('+',plus.actualBoundingBoxLeft,py);
     ctx.restore();
-    ctx.globalCompositeOperation='destination-over';
-    ctx.globalAlpha=smooth(p,.52,.68);
-    ctx.fillStyle='#f4ede1';
-    const split=digits+gap/2-mw/2;
-    ctx.fillRect(-mw,-mh,mw+split,2*mh);
-    ctx.fillStyle='#e3d6e6';
-    ctx.fillRect(split,-mh,mw,2*mh);
+    // The mask fades to transparent, so paint only the glyphs over the shrinking film.
     if(settle>0){
       ctx.globalCompositeOperation="source-over";
+      ctx.globalAlpha=smooth(p,.455,.575);
+      ctx.fillStyle=ctx.strokeStyle='#f4ede1';
+      ctx.strokeText(label,left,baseline);
+      ctx.fillText(label,left,baseline);
+      ctx.fillStyle=ctx.strokeStyle='#e3d6e6';
       ctx.translate(-mw/2+digits+gap,baseline-m.actualBoundingBoxAscent*mix(.5,.68,settle));
       ctx.scale(plusScale,plusScale);
+      ctx.lineWidth+=3.2*settle;
+      ctx.strokeText("+",plus.actualBoundingBoxLeft,py);
       ctx.shadowBlur=18*dpr;
       ctx.shadowColor="rgba(169,133,230,.65)";
       ctx.fillText("+",plus.actualBoundingBoxLeft,py);
@@ -263,7 +259,7 @@
     opening.classList.toggle("is-scroll", !reduced.matches && !short.matches);
     if(short.matches || reduced.matches) {
       stage.removeAttribute("style");
-      beyondFilm=false;
+
       controls.inert=cover.inert=false;
       lastPaint="";
       lastLight=-1;

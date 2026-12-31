@@ -2,14 +2,16 @@
     <div id="results" aria-hidden="true"></div>
     <div class="home-opening__stage">
       <div class="home-film">
-        <picture>
-          <source media="(max-width: 768px) and (orientation: portrait)" srcset="assets/img/hero-portrait-2048.webp">
-          <img src="assets/img/hero-1280.webp" srcset="assets/img/hero-520.webp 520w, assets/img/hero-860.webp 860w, assets/img/hero-1280.webp 1280w, assets/img/hero-1365.webp 1365w" sizes="100vw" alt="Dr. Stephen de Wit speaking on stage" fetchpriority="high">
-        </picture>
-        <video class="home-film__video" muted loop playsinline preload="none" aria-hidden="true"
-               data-webm="assets/video/hero-loop-1080.webm"
-               data-mp4="assets/video/hero-loop-1080.mp4"
-               data-small="keynotes/video/hero-phone.mp4"></video>
+        <div class="film-frame">
+          <picture>
+            <source media="(max-width: 768px) and (orientation: portrait)" srcset="assets/img/hero-portrait-2048.webp">
+            <img src="assets/img/hero-1280.webp" srcset="assets/img/hero-520.webp 520w, assets/img/hero-860.webp 860w, assets/img/hero-1280.webp 1280w, assets/img/hero-1365.webp 1365w" sizes="100vw" alt="Dr. Stephen de Wit speaking on stage" fetchpriority="high">
+          </picture>
+          <video class="home-film__video" muted loop playsinline preload="none" aria-hidden="true"
+                 data-webm="assets/video/hero-loop-1080.webm"
+                 data-mp4="assets/video/hero-loop-1080.mp4"
+                 data-small="keynotes/video/hero-phone.mp4"></video>
+        </div>
         <svg width="0" height="0" aria-hidden="true" style="position:absolute">
           <defs><filter id="film-shadows" color-interpolation-filters="sRGB">
             <feComponentTransfer>
@@ -48,7 +50,6 @@
         </div>
       </div>
       <section class="home-proof" aria-labelledby="numbers-h">
-        <div class="proof-audience" aria-hidden="true"></div>
         <h2 id="numbers-h">The results are <em>human.</em></h2>
         <ul class="home-proof__numbers">
           <li class="home-proof__lead"><strong>7,000<span>+</span></strong><span>leaders in the room.</span></li>

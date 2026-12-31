@@ -23,6 +23,34 @@
   background: #211824;
 }
 
+/* One uninterrupted video, with a full-size number mask above it. */
+.film-frame {
+  position:absolute; top:0; right:0; width:100%; height:100%; overflow:hidden;
+}
+.is-scroll .home-film {
+  background:linear-gradient(180deg,#120a1c,#1a1026 45%,#251630);
+}
+.is-scroll .film-frame {
+  width:calc(100% - 57% * var(--scene,0));
+  height:calc(100% - 31% * var(--scene,0));
+  top:calc(17% * var(--scene,0));
+  border-radius:calc(34.5svh * var(--scene,0)) 0 0 calc(34.5svh * var(--scene,0));
+}
+@media(max-aspect-ratio:1/1),(max-width:680px){
+  .is-scroll .film-frame {
+    width:calc(100% - 56% * var(--scene,0));
+    height:calc(100% - 78% * var(--scene,0));
+    top:calc(15% * var(--scene,0));
+    border-radius:calc(11svh * var(--scene,0)) 0 0 calc(11svh * var(--scene,0));
+  }
+}
+@media(min-width:768px){
+  .is-scroll .film-frame video { object-position:calc(62% - 19% * var(--scene,0)) 28%; }
+}
+.is-scroll .film-frame::after {
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:var(--scene,0);
+  background:linear-gradient(0deg,#10091799,transparent 36%);
+}
 .home-film picture,
 .home-film img,
 .home-film video,
@@ -273,7 +301,6 @@ html.has-cover .home-cover__word > * { transform: translateY(115%); }
 .home-proof{position:relative;color:#f4ede1;padding:8vw 6vw 3vw;isolation:isolate}
 .home-proof h2{font:350 7.3vw/1.06 var(--f-display);letter-spacing:-.025em;margin:0 0 9vw}
 .home-proof h2 em{font-size:1.56em;display:block;color:#e3d6e6;text-shadow:0 0 18px rgba(169,133,230,.55),0 0 48px rgba(169,133,230,.18);font-weight:inherit}
-.home-proof::before{content:"";position:absolute;top:4vw;right:0;width:40vw;height:28vw;border-radius:20vw 0 0 20vw;background:url(../assets/img/hc-quote-room-920.webp) center 65% /cover;z-index:-1}
 .home-proof__numbers{margin:0;padding:0;list-style:none;display:grid;gap:4vw}
 .home-proof__numbers li{display:grid;align-items:center;grid-template-columns:1.16fr 1fr;column-gap:5vw}
 .home-proof__numbers strong{font:330 16vw/1 var(--f-display);letter-spacing:-.045em;text-align:right;font-variant-numeric:lining-nums}
@@ -299,7 +326,6 @@ html.has-cover .home-cover__word > * { transform: translateY(115%); }
 .home-opening.is-scroll>#results{top:var(--home-travel);scroll-margin-top:0}
 @media(min-width:600px) and (max-height:640px),(min-width:600px) and (max-width:899px),(min-width:900px) and (prefers-reduced-motion:reduce){
  .home-proof{padding:5vw 6vw 3vw}
- .home-proof::before{top:3vw;height:22vw;width:43vw}
  .home-proof h2{font-size:6.5vw;margin-bottom:7.5vw}
  .home-proof__numbers{grid-template-columns:1.2fr .95fr 1fr;gap:4vw}
  .home-proof__numbers li{display:flex;flex-direction:column;align-items:start;gap:1vw}
@@ -308,11 +334,10 @@ html.has-cover .home-cover__word > * { transform: translateY(115%); }
 }
 @media(max-width:599px){
  .home-proof{padding-top:11vw}
- .home-proof::before{top:7vw}
  .home-proof__numbers li{column-gap:4vw}
  .home-proof__numbers strong{font-size:15.5vw;letter-spacing:-.025em}
 }
-.number-window,.proof-audience{display:none}
+.number-window{display:none}
 .home-opening.is-scroll{--home-travel:210svh;min-height:calc(var(--home-screen) + var(--home-travel))}
 .is-scroll .home-opening__stage{position:sticky;top:0;height:var(--home-screen);overflow:clip}
 .is-scroll .number-window{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
@@ -320,8 +345,6 @@ html.has-cover .home-cover__word > * { transform: translateY(115%); }
 .is-scroll .home-cover:focus-within{opacity:1}
 .is-scroll .film-controls{opacity:var(--control-alpha,1)}
 .home-opening.is-scroll .home-proof{display:block;position:absolute;inset:0;width:auto;max-width:none;padding:0;pointer-events:none;opacity:var(--evidence,0)}
-.home-opening.is-scroll .home-proof:before{content:none}
-.is-scroll .proof-audience{display:block;position:absolute;right:0;top:17%;width:43%;height:69%;border-radius:50svh 0 0 50svh;background:url(../assets/img/hc-quote-room-920.webp) center 64% / cover;transform:translateX(calc((1 - var(--scene,0))*12%)) scale(calc(.9 + .1*var(--scene,0)));transform-origin:100% center;clip-path:inset(0 0 0 calc(100% - var(--scene,0)*100%) round 50svh 0 0 50svh)}
 .home-opening.is-scroll .home-proof h2{position:absolute;top:18%;left:5%;font-size:min(4.75vw,8.2svh);letter-spacing:-.035em;margin:0;white-space:nowrap;opacity:var(--copy-in,0);transform:translateY(calc((1 - var(--copy-in,0))*22px))}
 .home-opening.is-scroll .home-proof h2 em{display:inline;font-size:1em}
 .home-opening.is-scroll .home-proof__numbers{display:contents}
@@ -334,7 +357,6 @@ html.has-cover .home-cover__word > * { transform: translateY(115%); }
 .home-opening.is-scroll .home-proof__lead strong{display:block;width:100%;height:80%;flex:none;opacity:0}
 .home-opening.is-scroll .home-proof__numbers .home-proof__lead>span{font-size:clamp(18px,min(2vw,3.5svh),36px);opacity:var(--copy-in,0);transform:translateY(calc((1 - var(--copy-in,0))*15px))}
 @media(max-aspect-ratio:1/1),(max-width:680px){
- .is-scroll .proof-audience{top:15%;width:44%;height:22%;background-position:50% 60%}
  .home-opening.is-scroll .home-proof h2{top:19%;left:6%;font-size:7.3vw}
  .home-opening.is-scroll .home-proof h2 em{display:block;font-size:1.45em}
  .home-opening.is-scroll .home-proof__numbers .home-proof__lead{left:6%;width:88%;height:25%;top:40%}
@@ -347,7 +369,7 @@ html.has-cover .home-cover__word > * { transform: translateY(115%); }
 
 .window-caption{display:none}
 .is-scroll .window-caption{display:block;position:absolute;z-index:1;top:var(--caption-top,68%);left:0;width:100%;text-align:center;opacity:var(--window-phase,0);font:italic 350 clamp(28px,min(5vw,7svh),96px)/1.1 var(--f-display);letter-spacing:-.025em;color:#f4ede1;transform:translateY(calc((1 - var(--window-phase,0))*18px))}
-.is-scroll .home-film>video,.is-scroll .home-film>picture{transform:translateY(calc(var(--lift-film,0)*11%))}
+.is-scroll .film-frame>video,.is-scroll .film-frame>picture{transform:translateY(calc(var(--lift-film,0)*11%))}
 @media(max-aspect-ratio:1/1){
  .home-opening.is-scroll .home-proof__numbers .home-proof__lead{top:37%;height:25%}
  .home-opening.is-scroll .home-proof__numbers li:not(.home-proof__lead){top:67%}
@@ -363,7 +385,7 @@ html.has-cover .home-cover__word > * { transform: translateY(115%); }
  .home-opening.is-scroll .home-proof__numbers .home-proof__lead{top:36%;height:23%}
 }
 
-.is-scroll .home-film.is-framed>video,.is-scroll .home-film.is-framed>picture{
+.is-scroll .home-film.is-framed .film-frame>video,.is-scroll .home-film.is-framed .film-frame>picture{
  filter:url(#film-shadows) saturate(calc(1 + var(--light)*.3));
  transform:translate(calc(var(--light)*-6%),calc(var(--lift-film)*12%)) scale(calc(1 + var(--light)*.15));
 }
