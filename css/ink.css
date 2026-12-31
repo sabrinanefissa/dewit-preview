@@ -1,0 +1,57 @@
+/* Full-bleed illustrations. Position the live type in their unprinted areas. */
+:is(#trust,#talks-about,#invisible-friction){container-type:inline-size;overflow:clip;scroll-margin-top:70px}
+html #main > #trust,#invisible-friction{background:#fff!important;color:#141414;padding:0 0 6vw}
+#talks-about{background:#111;color:white;padding:0 0 6vw}
+#main #trust :is(h2,em,p,summary){color:#141414}
+:is(#trust,#talks-about,#invisible-friction) .etch{
+ position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:fill;filter:grayscale(1) contrast(1.05);pointer-events:none
+}
+:is(#trust,#talks-about,#invisible-friction) h2{
+ position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ margin:0;width:100%;height:66.667cqw;letter-spacing:-.039em;text-transform:none;white-space:nowrap;text-align:center;
+ font-family:var(--f-display,var(--f-d));font-weight:350;line-height:.94;text-wrap:nowrap
+}
+:is(#trust,#talks-about,#invisible-friction) h2>*{display:block;font-weight:inherit;line-height:inherit}
+:is(#trust,#talks-about,#invisible-friction) h2 em{font-style:italic;letter-spacing:-.042em}
+#trust .repair-cover,#talks-about .unsaid__photo{position:relative;isolation:isolate;width:100%;height:66.667cqw}
+/* A single sentence crosses the surface of the water. */
+#talks-about .unsaid__photo{top:auto;background:white;color:#121212}
+#talks-about .unsaid__media{position:absolute;inset:0;transform:none!important;filter:none!important;opacity:1!important}
+#talks-about .unsaid__photo,#talks-about h2.unsaid__h{height:62.5cqw}
+#talks-about h2.unsaid__h{position:absolute;inset:0;font-size:8.2cqw;color:#131313;word-spacing:.065em;justify-content:flex-start;padding:3cqw 0 0}
+#talks-about h2 strong{font-size:20.25cqw;line-height:.78;letter-spacing:-.044em;margin:-1.8cqw 0 0}
+#talks-about h2.unsaid__h em{position:absolute;top:39.8cqw;font-size:12.1cqw;color:white;word-spacing:.06em}
+#talks-about .unsaid__in{margin:0 auto;padding:5vw var(--m) 0}
+#talks-about .unsaid__col{grid-column:1/-1}
+#talks-about .unsaid__body{padding:0;mask:none!important}
+#talks-about .lines{display:grid;grid-template-columns:1fr 1fr;gap:4vw 6vw}
+#talks-about .line{margin:0}
+#talks-about .unsaid__p{margin:5vw 0 0}
+/* The type follows the bias of the torn fabric. */
+#invisible-friction{scroll-margin-top:calc(var(--hdr) + var(--bar))}
+#invisible-friction .ch__open{position:relative;min-height:0;max-width:none}
+#invisible-friction h2.ch__t{flex-direction:row;gap:2.4cqw;font-size:14.2cqw;transform:translateY(1.7cqw) rotate(-24deg);pointer-events:none}
+#invisible-friction .ch__grid{display:block;margin:0}
+#invisible-friction .ch__pic{position:absolute;inset:0 auto auto 0;width:100%;height:66.667cqw;margin:0;padding:0;overflow:hidden}
+#invisible-friction .num{position:absolute;z-index:2;height:5cqw;left:auto;right:4cqw;top:4cqw;bottom:auto;stroke:#222}
+#invisible-friction .ch__txt{text-align:center;width:min(90%,860px);margin:5vw auto}
+#invisible-friction .ch__premise{font-size:clamp(26px,2.45vw,50px);text-wrap:balance}
+#invisible-friction .ch__acts{justify-content:center}
+#invisible-friction .ch__out{margin:6vw auto 0;width:min(88%,760px)}
+#invisible-friction .outs li::before,#invisible-friction .outs li::after{display:none}
+#invisible-friction .ch__book{background:#151515;color:white}
+/* Two chairs frame the words. Their shadows meet below the last line. */
+#trust .repair-cover,#trust h2{height:62.5cqw}
+#trust h2{padding:0 0 12cqw;font-size:7.45cqw;word-spacing:.05em}
+#trust h2 strong{font-size:15.8cqw;line-height:.78;margin:-.85cqw 0 2.2cqw}
+#trust h2 b{font-size:6.3cqw}
+#trust h2 em{font-size:9.25cqw;word-spacing:.05em}
+#trust .ab-story__grid{display:block;max-width:49rem;margin:5vw auto 0}
+#trust .ab-story__lede::first-letter{float:left;font:370 3.3em/.82 var(--f-display);margin:.06em .09em 0 0}
+#trust .ab-story__dd,#trust summary{border:none}
+@media(max-width:767px){
+ #talks-about .lines{grid-template-columns:1fr;gap:9vw}
+ #trust .ab-story__grid{width:88%;margin-top:10vw}
+ #invisible-friction .ch__txt{margin:10vw auto}
+ #invisible-friction .ch__out{margin-top:14vw}
+}

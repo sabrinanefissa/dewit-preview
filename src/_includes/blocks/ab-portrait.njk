@@ -4,27 +4,16 @@
            {%- set ss1 = block.portrait.src | srcset(r) %}{% if ss1 %} srcset="{{ ss1 }}"{% endif %}
            sizes="{{ block.portrait.sizes or '100vw' }}" alt="{{ block.portrait.alt | inline() }}" fetchpriority="high" decoding="async">
     </div>
-    <div class="ab-cover-type" aria-hidden="true">
-      <div class="ab-cover-down"><span>A</span><span>B</span><span>O</span><span>U</span></div>
-      <svg class="ab-cover-across" viewBox="0 0 1000 120" preserveAspectRatio="none" focusable="false">
-        <text x="0" y="108" textLength="994" lengthAdjust="spacingAndGlyphs">THE <tspan>SPEAKER</tspan></text>
+    <h1 class="ab-name" id="{{ block.id }}-h" aria-label="Stephen de Wit">
+      <svg class="ab-name__first" viewBox="0 0 4430 748" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <text x="2215" y="720" text-anchor="middle" textLength="4410" lengthAdjust="spacingAndGlyphs">STEPHEN</text>
       </svg>
-    </div>
-    <div class="ab-cover-credit">
-      <h1 class="ab-portrait__h" id="{{ block.id }}-h"><span class="ab-line"><span>{{ block.name | inline() }}</span></span></h1>
-      <p class="ab-portrait__cat">{{ block.category | inline() }}</p>
-    </div>
-    {%- if block.line %}<p class="ab-portrait__line">{{ block.line | inline() }}</p>{% endif %}
-    <div class="ab-portrait__floor">
-      {%- if block.numbers and block.numbers.counters and block.numbers.counters.length %}
-      <p class="ab-portrait__nums"{% if block.numbers.ariaLabel %} aria-label="{{ block.numbers.ariaLabel | plain }}"{% endif %}>
-      {%- for c in block.numbers.counters %}
-        <span class="ab-portrait__num"><span class="ab-portrait__n">{{ c.value }}</span> {{ c.label | inline() }}</span>{% if not loop.last %} {% endif %}
-      {%- endfor %}
-      </p>
-      {%- endif %}
-      {%- if block.cta and block.cta.href %}
-      <a class="btn btn--lg ab-portrait__cta" href="{{ block.cta.href | root(r) }}">{{ block.cta.label | inline() }}</a>
-      {%- endif %}
-    </div>
+      <svg class="ab-name__last" viewBox="0 0 1000 4260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <text x="500" y="714">D</text>
+        <text x="500" y="1510">E</text>
+        <text x="500" y="2640">W</text>
+        <text x="500" y="3435">I</text>
+        <text x="500" y="4240">T</text>
+      </svg>
+    </h1>
   </section>

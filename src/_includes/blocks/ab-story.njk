@@ -1,22 +1,9 @@
-  {# About: the story. The heading in two lines of display capitals, each
-       sized to run the full width (js/about.js sets the exact size); under
-       it the portrait, held in view while the story is read, and beside it
-       the opening line and the full story, open. Phones: the heading, the
-       portrait, then the words. #}
-  <section class="ab-story"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('deep') }}">
-    <h2 class="ab-story__h ab-disp" id="{{ block.id }}-h">
-      {%- set words = block.heading.split(" ") -%}
-      {%- set half = (words.length / 2) | round(0, "ceil") -%}
-      {%- for l in [words.slice(0, half) | join(" "), words.slice(half) | join(" ")] %}{% if l %}<span class="ab-line" style="--i:{{ loop.index0 }}"><span>{{ l | inline('ab-em') }}</span></span>{% if not loop.last %} {% endif %}{% endif %}{% endfor -%}
-    </h2>
+  <section id="trust" class="ab-story" aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('deep') }}">
+    <div class="repair-cover">
+      <h2 id="{{ block.id }}-h">{% set title = block.heading | replace("*","") %}{% set words = title.split(" ") %}<span>{{ words.slice(0,3) | join(" ") }}</span> <strong>{{ words[3] }}</strong> <b>{{ words.slice(4,6) | join(" ") }}</b> <em>{{ words.slice(6) | join(" ") }}</em></h2>
+      <img class="etch dialogue" src="../assets/ink/dialogue.webp" width="3200" height="2000" alt="Two empty bentwood chairs face each other. Their shadows meet on the floor." loading="lazy" decoding="async">
+    </div>
     <div class="ab-story__grid">
-      {%- if block.portrait and block.portrait.src %}
-      <div class="ab-story__photo">
-        <img src="{{ block.portrait.src | root(r) }}"
-             {%- set ss1 = block.portrait.src | srcset(r) %}{% if ss1 %} srcset="{{ ss1 }}"{% endif %}
-             sizes="{{ block.portrait.sizes or '(max-width: 900px) 100vw, 40vw' }}" alt="{{ block.portrait.alt | inline() }}" loading="lazy" decoding="async">
-      </div>
-      {%- endif %}
       <div class="ab-story__copy">
         {%- if block.line %}
         <p class="ab-story__lede">{{ block.line | inline() }}</p>
