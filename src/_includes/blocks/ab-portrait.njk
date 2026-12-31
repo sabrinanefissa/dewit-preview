@@ -1,29 +1,34 @@
-  {# About: the opening. The name (written once by js/about.js), the
-       category line, the three figures and the booking button on the
-       left; the portrait on the right, running to the page edge and
-       fading into the ground on its inner edge. Phones: the portrait
-       first, then the words. #}
+  {# About: the opening, one screen. The portrait stands right of centre
+       from the top of the page; the name, set in two lines of display
+       capitals, crosses the lower part of the photo (never the face); the
+       category line sits top left; the three figures and the booking
+       button share the band along the floor. Wide screens hold the
+       section in place while the next one slides over it. Phones: the
+       photo with the name across its foot, then the line, the figures and
+       the button. #}
   <section class="spk-bio ab-portrait"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('plum') }}">
     <div class="ab-portrait__media">
       <img src="{{ block.portrait.src | root(r) }}"
            {%- set ss1 = block.portrait.src | srcset(r) %}{% if ss1 %} srcset="{{ ss1 }}"{% endif %}
            sizes="{{ block.portrait.sizes or '100vw' }}" alt="{{ block.portrait.alt | inline() }}" fetchpriority="high" decoding="async">
     </div>
-    <div class="ab-portrait__grid">
-      <div class="ab-portrait__copy">
-        <h1 class="ab-portrait__h" id="{{ block.id }}-h">{{ block.name | inline('ab-em') }}</h1>
-        <p class="ab-portrait__cat">{{ block.category | inline() }}</p>
-        {%- if block.line %}<p class="ab-portrait__line">{{ block.line | inline() }}</p>{% endif %}
-        {%- if block.numbers and block.numbers.counters and block.numbers.counters.length %}
-        <p class="ab-portrait__nums"{% if block.numbers.ariaLabel %} aria-label="{{ block.numbers.ariaLabel | plain }}"{% endif %}>
-        {%- for c in block.numbers.counters %}
-          <span class="ab-portrait__num" style="--i:{{ loop.index0 }}"><span class="ab-portrait__n">{{ c.value }}</span> {{ c.label | inline() }}</span>{% if not loop.last %} {% endif %}
-        {%- endfor %}
-        </p>
-        {%- endif %}
-        {%- if block.cta and block.cta.href %}
-        <a class="btn btn--lg ab-portrait__cta" href="{{ block.cta.href | root(r) }}">{{ block.cta.label | inline() }}</a>
-        {%- endif %}
-      </div>
+    <h1 class="ab-portrait__h ab-disp" id="{{ block.id }}-h">
+      {%- set words = block.name.split(" ") -%}
+      {%- set half = (words.length / 2) | round(0, "ceil") -%}
+      {%- for l in [words.slice(0, half) | join(" "), words.slice(half) | join(" ")] %}{% if l %}<span class="ab-line" style="--i:{{ loop.index0 }}"><span>{{ l | inline('ab-em') }}</span></span>{% if not loop.last %} {% endif %}{% endif %}{% endfor -%}
+    </h1>
+    <p class="ab-portrait__cat">{{ block.category | inline() }}</p>
+    {%- if block.line %}<p class="ab-portrait__line">{{ block.line | inline() }}</p>{% endif %}
+    <div class="ab-portrait__floor">
+      {%- if block.numbers and block.numbers.counters and block.numbers.counters.length %}
+      <p class="ab-portrait__nums"{% if block.numbers.ariaLabel %} aria-label="{{ block.numbers.ariaLabel | plain }}"{% endif %}>
+      {%- for c in block.numbers.counters %}
+        <span class="ab-portrait__num"><span class="ab-portrait__n">{{ c.value }}</span> {{ c.label | inline() }}</span>{% if not loop.last %} {% endif %}
+      {%- endfor %}
+      </p>
+      {%- endif %}
+      {%- if block.cta and block.cta.href %}
+      <a class="btn btn--lg ab-portrait__cta" href="{{ block.cta.href | root(r) }}">{{ block.cta.label | inline() }}</a>
+      {%- endif %}
     </div>
   </section>

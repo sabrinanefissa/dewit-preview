@@ -1,9 +1,14 @@
-{%- from "dd.njk" import dd %}
-  {# About: the story. The portrait on the left, held in view while the
-       story is read; beside it the heading, the opening line and the rest
-       of the story in a drop-down, all in a reading measure. Phones: the
-       portrait first, then the words. #}
+  {# About: the story. The heading in two lines of display capitals, each
+       sized to run the full width (js/about.js sets the exact size); under
+       it the portrait, held in view while the story is read, and beside it
+       the opening line and the full story, open. Phones: the heading, the
+       portrait, then the words. #}
   <section class="ab-story"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('deep') }}">
+    <h2 class="ab-story__h ab-disp" id="{{ block.id }}-h">
+      {%- set words = block.heading.split(" ") -%}
+      {%- set half = (words.length / 2) | round(0, "ceil") -%}
+      {%- for l in [words.slice(0, half) | join(" "), words.slice(half) | join(" ")] %}{% if l %}<span class="ab-line" style="--i:{{ loop.index0 }}"><span>{{ l | inline('ab-em') }}</span></span>{% if not loop.last %} {% endif %}{% endif %}{% endfor -%}
+    </h2>
     <div class="ab-story__grid">
       {%- if block.portrait and block.portrait.src %}
       <div class="ab-story__photo">
@@ -13,17 +18,19 @@
       </div>
       {%- endif %}
       <div class="ab-story__copy">
-        <h2 class="ab-story__h" id="{{ block.id }}-h">{{ block.heading | inline('ab-em') }}</h2>
         {%- if block.line %}
         <p class="ab-story__lede">{{ block.line | inline() }}</p>
         {%- endif %}
-        {%- call dd(block.detailsLabel or 'The full story', block.id ~ '-full', 'ab-story__dd') %}
-        <div class="ab-story__text">
-          {%- for p in block.paragraphs %}
-          <p>{{ p | inline() }}</p>
-          {%- endfor %}
-        </div>
-        {%- endcall %}
+        <details class="dd ab-story__dd" id="{{ block.id }}-full" open>
+          <summary class="dd__sum"><span class="dd__label">{{ (block.detailsLabel or 'The full story') | inline() }}</span><svg class="dd__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path class="dd__v" d="M12 5v14"/></svg></summary>
+          <div class="dd__body"><div class="dd__in">
+            <div class="ab-story__text">
+              {%- for p in block.paragraphs %}
+              <p>{{ p | inline() }}</p>
+              {%- endfor %}
+            </div>
+          </div></div>
+        </details>
       </div>
     </div>
   </section>

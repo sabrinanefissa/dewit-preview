@@ -1,25 +1,23 @@
-  {# About: as seen on. The interview photo on the left, to the page
-       edge, with the heading and its caption beside it; under them the
-       media logos in their own colours on one ivory strip, one per equal
-       cell across the full width (logo.scale evens out wide and tall
-       logos). #}
+  {# About: as seen on. The heading in display capitals across the
+       section, the interview photo under it with its caption beside it,
+       then the media logos in their own colours on one ivory strip from
+       edge to edge, one per equal cell (logo.scale evens out wide and
+       tall logos). #}
   <section class="ab-media"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('deep') }}">
-    <div class="ab-media__top">
-      {%- if block.image and block.image.src %}
+    <h2 class="ab-media__h ab-disp" id="{{ block.id }}-h"><span>{{ block.heading | inline('ab-em') }}</span></h2>
+    {%- if block.image and block.image.src %}
+    <figure class="ab-media__fig">
       <div class="ab-media__photo">
         <img src="{{ block.image.src | root(r) }}"
              {%- set ss1 = block.image.src | srcset(r) %}{% if ss1 %} srcset="{{ ss1 }}"{% endif %}
-             sizes="{{ block.image.sizes or '100vw' }}" alt="{{ block.image.alt | inline() }}" loading="lazy" decoding="async">
+             sizes="(max-width: 767px) 100vw, 62vw" alt="{{ block.image.alt | inline() }}" loading="lazy" decoding="async">
       </div>
-      {%- endif %}
-      <div class="ab-media__head">
-        <h2 class="ab-media__h" id="{{ block.id }}-h">{{ block.heading | inline('ab-em') }}</h2>
-        {%- if block.image and block.image.caption %}<p class="ab-media__cap">{{ block.image.caption | inline() }}</p>{% endif %}
-      </div>
-    </div>
+      {%- if block.image.caption %}<figcaption class="ab-media__cap">{{ block.image.caption | inline() }}</figcaption>{% endif %}
+    </figure>
+    {%- endif %}
     <ul class="ab-media__row">
     {%- for l in block.logos %}
-      <li style="--i:{{ loop.index0 }}"><img class="ab-media__logo" src="{{ l.src | root(r) }}" alt="{{ l.alt | inline() }}" style="--s:{{ l.scale or 1 }}" loading="lazy" decoding="async"></li>
+      <li><img class="ab-media__logo" src="{{ l.src | root(r) }}" alt="{{ l.alt | inline() }}" style="--s:{{ l.scale or 1 }}" loading="lazy" decoding="async"></li>
     {%- endfor %}
     </ul>
   </section>
