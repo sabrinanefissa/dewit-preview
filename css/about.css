@@ -44,9 +44,9 @@ html[data-page="about"] #main > :not(.ab-portrait) { position: relative; z-index
   height:100svh; min-height:610px; padding:0; overflow:hidden; color:var(--ab-cream);
 }
 .ab-portrait__media { position:absolute; inset:0 0 0 auto; width:66%; overflow:hidden; }
-.ab-portrait__media img { width:100%; height:100%; display:block; object-fit:cover; object-position:50% 19%; }
+.ab-portrait__media img { margin-left:4px; width:calc(100% - 4px); height:100%; display:block; object-fit:cover; object-position:50% 19%; }
 .ab-portrait__media::after { content:""; position:absolute; inset:0; background:
-  linear-gradient(90deg,#1a1220 1%,rgba(26,18,32,.48) 22%,transparent 54%),
+  linear-gradient(90deg,#1a1220 10px,rgba(26,18,32,.48) 22%,transparent 54%),
   linear-gradient(180deg,rgba(26,18,32,.48),transparent 19%),
   linear-gradient(0deg,#1a1220 1%,rgba(26,18,32,.62) 23%,transparent 53%); }
 .ab-cover-type { position:absolute; inset:var(--top) var(--edge) var(--floor); container-type:size;
