@@ -8,7 +8,7 @@
       {%- if block.bg.mobileSrc %}
       <source media="(max-width: 767px)" srcset="{{ block.bg.mobileSrc | srcset(r) }}" sizes="100vw">
       {%- endif %}
-      <img src="{{ block.bg.src | root(r) }}" {%- set bs = block.bg.src | srcset(r) %}{% if bs %} srcset="{{ bs }}" sizes="72vw"{% endif %} alt="" loading="lazy" decoding="async">
+      <img src="{{ block.bg.src | root(r) }}" {%- set bs = block.bg.src | srcset(r) %}{% if bs %} srcset="{{ bs }}" sizes="100vw"{% endif %} alt="" loading="lazy" decoding="async">
     </picture>
     {%- endif %}
     <figure class="hc-quote__fig">

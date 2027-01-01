@@ -396,3 +396,42 @@
 })();
 
 document.documentElement.classList.add("hm-js");
+
+/* The third stop uses Stephen's reel. Keep it silent and only run it in view. */
+(() => {
+  const clip = document.querySelector('.lead-stage');
+  if (!clip) return;
+  const button = clip.nextElementSibling;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reduced.matches || !!navigator.connection?.saveData;
+  let visible = false;
+  function reflect() {
+    button.setAttribute('aria-label', clip.paused ? 'Play Lead Human video' : 'Pause Lead Human video');
+    button.classList.toggle('is-playing', !clip.paused);
+  }
+  function sync() {
+    if (!visible || paused || document.hidden) {
+      clip.pause();
+      return;
+    }
+    clip.play().catch(reflect);
+  }
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    paused = !clip.paused;
+    sync();
+  });
+  clip.addEventListener('playing', reflect);
+  clip.addEventListener('pause', reflect);
+  reduced.addEventListener('change', () => { paused = reduced.matches; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(clip);
+  } else {
+    visible = true;
+    sync();
+  }
+})();

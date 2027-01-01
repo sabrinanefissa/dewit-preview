@@ -1,7 +1,14 @@
-  {# Healthcare clients: the logos in their own colours, one tile each on a light band. #}
-  <section class="hc-logos"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('cream') }}">
+<section class="hc-logos"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('cream') }}">
     <div class="hc-logos__inner">
-      <h2 class="hc-logos__h" id="{{ block.id }}-h" data-rv>{{ block.heading | inline('hc-em') }}</h2>
+      {% for room in page.blocks %}{% if room.type == "hc-who" %}{%- if room.image and room.image.src %}
+      <figure class="hc-mount hc-hall" data-rv>
+        <img src="{{ room.image.src | root(r) }}"
+             {%- set ss1 = room.image.src | srcset(r) %}{% if ss1 %} srcset="{{ ss1 }}"{% endif %}
+             sizes="(max-width: 767px) 100vw, 38vw" alt="{{ room.image.alt | inline() }}" loading="lazy" decoding="async">
+      </figure>
+      {%- endif %}
+{% endif %}{% endfor %}
+      <h2 class="hc-logos__h" id="{{ block.id }}-h" data-rv>{{ block.heading | inline('hc-em') | replace('Stephen has spoken for', '<em>Stephen has spoken for</em>') | safe }}</h2>
       <ul class="hc-tiles" data-rv style="--i:1">
       {%- for l in block.logos %}
         <li class="hc-tile{% if l.dark %} hc-tile--dark{% endif %}"><img src="{{ l.src | root(r) }}" alt="{{ l.alt | inline() }}" loading="lazy" decoding="async"{% if l.scale %} style="--s:{{ l.scale }}"{% endif %}></li>

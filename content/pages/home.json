@@ -10,9 +10,6 @@
     "url": "https://drdewit.com/",
     "image": "https://drdewit.com/assets/img/hero-1280.webp"
   },
-  "preload": {
-    "href": "assets/img/hero-1280.webp"
-  },
   "jsonld": true,
   "loader": true,
   "lightbox": true,

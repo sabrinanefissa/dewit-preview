@@ -1,17 +1,14 @@
-  {# Healthcare: what the room walks out with. A framed photo on one
-       side; the heading and the five outcomes as large lines between
-       hairlines on the other. #}
-  <section class="hc-out"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('plum') }}">
+<section class="hc-out"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('plum') }}">
     <div class="hc-out__grid">
       {%- if block.image and block.image.src %}
       <figure class="hc-mount hc-out__photo" data-rv>
         <img src="{{ block.image.src | root(r) }}"
              {%- set ss1 = block.image.src | srcset(r) %}{% if ss1 %} srcset="{{ ss1 }}"{% endif %}
-             sizes="(max-width: 767px) 100vw, 46vw" alt="{{ block.image.alt | inline() }}" loading="lazy" decoding="async">
+             sizes="(max-width: 767px) 170vw, 96vw" alt="{{ block.image.alt | inline() }}" loading="lazy" decoding="async">
       </figure>
       {%- endif %}
       <div class="hc-out__col">
-        <h2 class="hc-h2" id="{{ block.id }}-h" data-rv>{{ block.heading | inline('hc-em') }}</h2>
+        <h2 class="hc-h2" id="{{ block.id }}-h" data-rv>{{ block.heading | inline('hc-em') | replace('walks out with.', '<em>walks out with.</em>') | safe }}</h2>
         <ul class="hc-words">
         {%- for w in block.words %}
           <li class="hc-word" data-rv style="--i:{{ loop.index0 }}">{{ w.text | inline() }}</li>

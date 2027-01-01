@@ -12,7 +12,7 @@
   },
   "preload": {
     "href": "assets/img/hc-listen-1920.webp",
-    "sizes": "(max-width: 767px) 100vw, 72vw"
+    "sizes": "100vw"
   },
   "jsonld": false,
   "lightbox": false,
@@ -38,7 +38,7 @@
       "image": {
         "src": "assets/img/hc-listen-1920.webp",
         "mobileSrc": "assets/img/hc-listen-tall-768.webp",
-        "sizes": "(max-width: 767px) 100vw, 72vw",
+        "sizes": "100vw",
         "alt": "Dr. Stephen de Wit leaning on a theatre seat, listening to two people in the audience"
       },
       "cta": {
@@ -77,8 +77,8 @@
       ],
       "settings": {},
       "image": {
-        "src": "assets/img/hc-hall-768.webp",
-        "alt": "A full auditorium seen from the back rows, Stephen on stage"
+        "src": "assets/img/hc-conference-1280.webp",
+        "alt": "Stephen speaking at a lectern to an audience seated at conference tables"
       }
     },
     {

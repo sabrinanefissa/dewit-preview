@@ -146,19 +146,19 @@ html #main > section.hm-thread.hm.hm{
    What people say, and what they're carrying
    ===================================================================== */
 html #main > section#carrying.hm-truth{
- --ground:#150e21;isolation:isolate;overflow:clip;padding:0;scroll-margin-top:70px;
- background:radial-gradient(ellipse at 60% 60%,#352347,transparent 62%),var(--ground);
+ --ground:#101010;isolation:isolate;overflow:clip;padding:0;scroll-margin-top:70px;
+ background:var(--ground);
  color:#f4ede1
 }
 .listening-cover{position:relative;display:flex;align-items:end;height:41vw;padding-left:5vw}
 .listening-cover figure{position:absolute;z-index:-1;right:0;top:0;width:77%;height:118%;overflow:hidden;margin:0;
- background:#bbb4c9;
+ background:#101010;
  mask-image:linear-gradient(to right,transparent 3%,rgba(0,0,0,.29) 32%,black 48%),linear-gradient(to top,transparent 0%,black 31%);
  mask-composite:intersect}
-.listening-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:64% 42%;filter:grayscale(1) brightness(1.09) contrast(1.06);mix-blend-mode:luminosity}
+.listening-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:64% 42%;filter:none;mix-blend-mode:normal}
 #carrying .listening-cover h2{font:340 6.65vw/1.085 var(--f-display);letter-spacing:-.033em;color:#f4ede1;margin:0}
 #carrying-title span,#carrying-title em{display:block}
-#carrying #carrying-title em{font-size:1.85em;letter-spacing:-.02em;line-height:1.06;margin-top:-.145em;color:#e3d6e6;font-weight:340;text-shadow:0 0 44px #a985e644}
+#carrying #carrying-title em{font-size:1.85em;letter-spacing:-.02em;line-height:1.06;margin-top:-.145em;color:#e3d6e6;font-weight:340;text-shadow:none}
 .spoken-pairs{position:relative;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:4vw;margin:0;padding:7vw 5vw 8vw}
 .spoken-pair{margin:0;text-align:center}
 .spoken-pair dt{font:370 3.9vw/1.15 var(--f-display);letter-spacing:-.025em;color:#f4ede1}
@@ -547,4 +547,17 @@ html #main > section.hm-final.hm.hm { text-align:center; overflow:hidden; }
     background:linear-gradient(90deg,#100a19 35%,rgba(16,10,25,.72) 46%,transparent 73%),
                linear-gradient(0deg,rgba(14,8,22,.72),transparent 52%);
   }
+}
+
+.hm-station__still .lead-stage{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hm-station__still:has(.lead-stage)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 36%,rgba(0,0,0,.65) 68%);pointer-events:none}
+.lead-play{position:absolute;bottom:4%;right:3%;z-index:4;border:0;background:none;color:white;display:grid;place-items:center;width:48px;height:48px;cursor:pointer}
+.lead-play svg{width:24px;height:24px;filter:drop-shadow(0 1px 4px black)}
+.lead-play[hidden],.lead-play.is-playing .play,.lead-play:not(.is-playing) .pause{display:none}
+@media(min-width:741px){
+ .hm-station:nth-child(3){--side:57%;--x:39%;--size:11.4vw}
+}
+@media(max-width:740px){
+ .hm-station__still:has(.lead-stage)::after{background:linear-gradient(transparent 60%,#090909)}
+ .lead-play{bottom:auto;top:5%}
 }

@@ -1,11 +1,7 @@
-  {# Healthcare: what a session for health care teams covers. It names
-       no talk. The heading, the session text, the formats and the
-       booking button stay in view on the left; what caregivers carry in
-       and the numbered outcomes run down the right. #}
-  <section class="hc-talk"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('cream') }}">
+<section class="hc-talk"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('cream') }}">
     <div class="hc-talk__grid">
       <div class="hc-talk__lead">
-        <h2 class="hc-talk__h" id="{{ block.id }}-h" data-rv>{{ block.title | inline('hc-em') }}</h2>
+        <h2 class="hc-talk__h" id="{{ block.id }}-h" data-rv>{{ block.title | inline('hc-em') | replace('and caregiver load', '<em>and caregiver load</em>') | safe }}</h2>
         {%- if block.subtitle %}<p class="hc-talk__sub">{{ block.subtitle | inline() }}</p>{% endif %}
         {%- if block.overview and block.overview.length %}
         <div class="hc-talk__about" data-rv style="--i:1">

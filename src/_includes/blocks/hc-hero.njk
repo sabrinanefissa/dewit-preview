@@ -1,6 +1,3 @@
-  {# Healthcare: the opening. One photo across the left of the screen,
-       fading into the ground on its right; the h1, who it is for, the
-       years behind it and the booking button on the dark side. #}
   <section class="hc-hero"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('plum') }}">
     <picture class="hc-hero__media">
       {%- if block.image.mobileSrc %}
@@ -8,10 +5,10 @@
       {%- endif %}
       <img src="{{ block.image.src | root(r) }}"
            {%- set ss1 = block.image.src | srcset(r) %}{% if ss1 %} srcset="{{ ss1 }}"{% endif %}
-           sizes="{{ block.image.sizes or '72vw' }}" alt="{{ block.image.alt | inline() }}" fetchpriority="high" decoding="async">
+           sizes="{{ '100vw' }}" alt="{{ block.image.alt | inline() }}" fetchpriority="high" decoding="async">
     </picture>
     <div class="hc-hero__copy">
-      <h1 class="hc-hero__h" id="{{ block.id }}-h">{{ block.heading | inline('hc-em') }}</h1>
+      <h1 class="hc-hero__h" id="{{ block.id }}-h">{{ block.heading | inline('hc-em') | replace('without', '<span>without</span>') | safe }}</h1>
       <p class="hc-hero__lead">{{ block.lead | inline() }}</p>
       {%- if block.proof %}
       <p class="hc-hero__proof">{{ block.proof | inline() }}</p>

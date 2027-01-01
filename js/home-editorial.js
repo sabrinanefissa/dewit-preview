@@ -32,12 +32,7 @@
   }
 
   function playFilm() {
-    if (reduced.matches || userPaused || !filmVisible) return;
-    if (!video.hasAttribute("src")) {
-      const small = matchMedia("(max-width: 767px)").matches;
-      const webm = video.canPlayType('video/webm; codecs="vp9"');
-      video.src = small ? video.dataset.small : webm ? video.dataset.webm : video.dataset.mp4;
-    }
+    if (userPaused || !filmVisible) return;
     video.play().catch(() => {});
   }
 
@@ -70,7 +65,7 @@
       video.muted=true;
     }else{
       if(!excerpt){
-        original=video.src;
+        original=video.currentSrc;
         excerpt=true;
         video.loop=false;
         video.src=matchMedia("(max-width:767px)").matches?
@@ -110,7 +105,7 @@
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
       filmVisible = entry.isIntersecting;
-      if (filmVisible) playFilm();
+      if (filmVisible && !reduced.matches) playFilm();
       else {video.pause();video.muted=true;updateButtons();}
     }).observe(filmFrame);
   } else {
@@ -191,10 +186,14 @@
     if(!aperture)return;
     const r=slot.getBoundingClientRect();
     const label='7,000';
-    ctx.font='350 200px '+display;
-    if('letterSpacing' in ctx)ctx.letterSpacing='3px';
+    ctx.font=getComputedStyle(slot).fontWeight+' 200px '+display;
+    if('letterSpacing' in ctx)ctx.letterSpacing='-7px';
     const m=ctx.measureText(label);
+    const numeralFont=ctx.font;
+    const plusFont='450 200px '+display;
+    ctx.font=plusFont;
     const plus=ctx.measureText('+');
+    ctx.font=numeralFont;
     const plusScale=mix(.87,.57,settle);
     const digits=m.actualBoundingBoxLeft+m.actualBoundingBoxRight;
     const plusWidth=plus.actualBoundingBoxLeft+plus.actualBoundingBoxRight;
@@ -218,32 +217,26 @@
     const baseline=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
     ctx.globalAlpha=1;
     ctx.globalCompositeOperation='destination-out';
-    ctx.lineJoin="round";
-    ctx.lineWidth=14*(1-settle)+.01;
-    ctx.strokeText(label,left,baseline);
     ctx.fillText(label,left,baseline);
     ctx.save();
     ctx.translate(-mw/2+digits+gap,baseline-m.actualBoundingBoxAscent*mix(.5,.68,settle));
     ctx.scale(plusScale,plusScale);
     const py=(plus.actualBoundingBoxAscent-plus.actualBoundingBoxDescent)/2;
-    ctx.lineWidth+=3.2*settle;
-    ctx.strokeText('+',plus.actualBoundingBoxLeft,py);
+    ctx.font=plusFont;
     ctx.fillText('+',plus.actualBoundingBoxLeft,py);
     ctx.restore();
     // The mask fades to transparent, so paint only the glyphs over the shrinking film.
     if(settle>0){
       ctx.globalCompositeOperation="source-over";
       ctx.globalAlpha=smooth(p,.455,.575);
-      ctx.fillStyle=ctx.strokeStyle='#f4ede1';
-      ctx.strokeText(label,left,baseline);
+      ctx.fillStyle='#f4ede1';
       ctx.fillText(label,left,baseline);
-      ctx.fillStyle=ctx.strokeStyle='#e3d6e6';
+      ctx.fillStyle='#e3d6e6';
       ctx.translate(-mw/2+digits+gap,baseline-m.actualBoundingBoxAscent*mix(.5,.68,settle));
       ctx.scale(plusScale,plusScale);
-      ctx.lineWidth+=3.2*settle;
-      ctx.strokeText("+",plus.actualBoundingBoxLeft,py);
       ctx.shadowBlur=18*dpr;
       ctx.shadowColor="rgba(169,133,230,.65)";
+      ctx.font=plusFont;
       ctx.fillText("+",plus.actualBoundingBoxLeft,py);
     }
     ctx.restore();
@@ -272,8 +265,9 @@
       opening.classList.remove("is-introduced");
 
       video.pause();
-      video.classList.remove("has-played");
-      controls.hidden = true;
+      userPaused=true;
+      controls.hidden=false;
+      updateButtons();
     } else {
       if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
         video.classList.add("has-played");
@@ -284,7 +278,7 @@
   }
 
   cover.addEventListener("focusout", queueDraw);
-  reduced.addEventListener("change", syncPreferences);
+  reduced.addEventListener("change", () => {userPaused=reduced.matches; updateButtons(); syncPreferences();});
   window.addEventListener("scroll", queueDraw, { passive: true });
   window.addEventListener("resize", queueDraw);
   syncPreferences();

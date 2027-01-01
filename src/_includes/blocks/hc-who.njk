@@ -1,9 +1,33 @@
-  {# Healthcare: who it is for. The heading and the four rooms as rows
-       between hairlines, one framed photo of a room beside them. #}
-  <section class="hc-who"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('cream') }}">
+<section class="hc-who"{% if block.id and block.anchor !== false %} id="{{ block.id }}"{% endif %} aria-labelledby="{{ block.id }}-h" data-tone="{{ block | tone('cream') }}">
     <div class="hc-who__grid">
+
+      <svg class="hc-house" viewBox="0 0 1200 528" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="hc-seat">
+            <path fill="currentColor" d="M-11 1Q-11 -1 -9 -1L-9 -7Q-9 -11 0 -11T9 -7V-1Q11 -1 11 1V8H9V5H-9V8H-11Z"/>
+            <path fill="none" stroke="white" stroke-width=".9" d="M-8 -1Q0 -4 8 -1M-8 4V-1M8 4V-1"/>
+            <path fill="currentColor" d="M-9 6Q0 4 9 6V10Q0 13 -9 10Z"/>
+          </g>
+          {% for row in range(0,7) %}
+          <g id="bank-{{ row }}">
+            {% set count=11+row %}
+            {% for i in range(0,count) %}
+            <use href="#hc-seat" transform="rotate({{ 2.4 + i*30/count }}) translate(0 {{ 491+row*28 }})"/>
+            {% endfor %}
+          </g>
+          {% endfor %}
+        </defs>
+        <g transform="translate(600 -172)" fill="currentColor">
+          {% for row in range(0,7) %}
+          <g class="hc-tier" style="--tier:{{ row }}">
+            <use href="#bank-{{ row }}"/><use href="#bank-{{ row }}" transform="rotate(33)"/>
+            <g transform="scale(-1 1)"><use href="#bank-{{ row }}"/><use href="#bank-{{ row }}" transform="rotate(33)"/></g>
+          </g>
+          {% endfor %}
+        </g>
+      </svg>
       <div class="hc-who__col">
-        <h2 class="hc-h2" id="{{ block.id }}-h" data-rv>{{ block.heading | inline('hc-em') }}</h2>
+        <h2 class="hc-h2" id="{{ block.id }}-h" data-rv>{{ block.heading | inline('hc-em') | replace('rooms', '<em>rooms</em><br>') | safe }}</h2>
         <ul class="hc-rows">
         {%- for it in block.items %}
           <li class="hc-row" data-rv style="--i:{{ loop.index0 }}">
@@ -13,12 +37,5 @@
         {%- endfor %}
         </ul>
       </div>
-      {%- if block.image and block.image.src %}
-      <figure class="hc-mount hc-who__photo" data-rv>
-        <img src="{{ block.image.src | root(r) }}"
-             {%- set ss1 = block.image.src | srcset(r) %}{% if ss1 %} srcset="{{ ss1 }}"{% endif %}
-             sizes="(max-width: 767px) 100vw, 34vw" alt="{{ block.image.alt | inline() }}" loading="lazy" decoding="async">
-      </figure>
-      {%- endif %}
-    </div>
+          </div>
   </section>
